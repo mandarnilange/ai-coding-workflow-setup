@@ -8,6 +8,7 @@ describe('User Routes', () => {
   beforeEach(() => {
     mockController = {
       getAll: jest.fn(),
+      getById: jest.fn(),
       create: jest.fn(),
       update: jest.fn(),
       delete: jest.fn()
@@ -89,13 +90,13 @@ describe('User Routes', () => {
       );
     });
 
-    it('should have four routes registered (GET, POST, PUT, DELETE)', () => {
+    it('should have five routes registered (GET all, GET by id, POST, PUT, DELETE)', () => {
       // Act
       const router = createUserRoutes(mockController);
 
       // Assert
       const routes = router.stack.filter((layer: any) => layer.route);
-      expect(routes).toHaveLength(4);
+      expect(routes).toHaveLength(5);
 
       const routePaths = routes.map((r: any) => ({
         method: Object.keys(r.route.methods)[0],
@@ -103,9 +104,49 @@ describe('User Routes', () => {
       }));
 
       expect(routePaths).toContainEqual({ method: 'get', path: '/users' });
+      expect(routePaths).toContainEqual({ method: 'get', path: '/users/:id' });
       expect(routePaths).toContainEqual({ method: 'post', path: '/users' });
       expect(routePaths).toContainEqual({ method: 'put', path: '/users/:id' });
       expect(routePaths).toContainEqual({ method: 'delete', path: '/users/:id' });
+    });
+
+    it('should create GET /users/:id route', () => {
+      // Act
+      const router = createUserRoutes(mockController);
+
+      // Assert
+      const routes = router.stack.map((layer: any) => ({
+        method: layer.route?.stack[0]?.method,
+        path: layer.route?.path
+      }));
+
+      expect(routes).toContainEqual({
+        method: 'get',
+        path: '/users/:id'
+      });
+    });
+
+    it('should call controller.getById when GET /users/:id is invoked', async () => {
+      // Arrange
+      const router = createUserRoutes(mockController);
+      const mockRequest = { params: { id: '123' } } as any;
+      const mockResponse = {} as any;
+
+      // Find the route handler
+      const userByIdRoute = router.stack.find(
+        (layer: any) => layer.route?.path === '/users/:id' && layer.route?.methods?.get
+      );
+      const routeHandler = userByIdRoute?.route?.stack[0]?.handle;
+
+      // Act
+      const mockNext = jest.fn();
+      if (routeHandler) {
+        await routeHandler(mockRequest, mockResponse, mockNext);
+      }
+
+      // Assert
+      expect(mockController.getById).toHaveBeenCalledWith(mockRequest, mockResponse);
+      expect(mockController.getById).toHaveBeenCalledTimes(1);
     });
   });
 });

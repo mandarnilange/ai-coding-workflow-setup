@@ -1,5 +1,6 @@
 import { InMemoryUserRepository } from '../infrastructure/repositories/InMemoryUserRepository';
 import { GetUsers } from '../application/use-cases/GetUsers';
+import { GetUserById } from '../application/use-cases/GetUserById';
 import { CreateUser } from '../application/use-cases/CreateUser';
 import { UpdateUser } from '../application/use-cases/UpdateUser';
 import { DeleteUser } from '../application/use-cases/DeleteUser';
@@ -17,6 +18,7 @@ export class Container {
 
   // Application layer
   private getUsersUseCase = new GetUsers(this.userRepository);
+  private getUserByIdUseCase = new GetUserById(this.userRepository);
   private createUserUseCase = new CreateUser(this.userRepository);
   private updateUserUseCase = new UpdateUser(this.userRepository);
   private deleteUserUseCase = new DeleteUser(this.userRepository);
@@ -26,7 +28,8 @@ export class Container {
     this.getUsersUseCase,
     this.createUserUseCase,
     this.updateUserUseCase,
-    this.deleteUserUseCase
+    this.deleteUserUseCase,
+    this.getUserByIdUseCase
   );
 
   private constructor() {}

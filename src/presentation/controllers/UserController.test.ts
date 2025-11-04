@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { UserController } from './UserController';
 import { GetUsers } from '../../application/use-cases/GetUsers';
+import { GetUserById } from '../../application/use-cases/GetUserById';
 import { CreateUser } from '../../application/use-cases/CreateUser';
 import { UpdateUser } from '../../application/use-cases/UpdateUser';
 import { DeleteUser } from '../../application/use-cases/DeleteUser';
@@ -41,6 +42,17 @@ class MockDeleteUser implements Pick<DeleteUser, 'execute'> {
   constructor(private result: boolean | Error) {}
 
   async execute(id: string): Promise<boolean> {
+    if (this.result instanceof Error) {
+      throw this.result;
+    }
+    return this.result;
+  }
+}
+
+class MockGetUserById implements Pick<GetUserById, 'execute'> {
+  constructor(private result: User | null | Error) {}
+
+  async execute(id: string): Promise<User | null> {
     if (this.result instanceof Error) {
       throw this.result;
     }
@@ -360,6 +372,97 @@ describe('UserController', () => {
       expect(responseJson).toHaveBeenCalledWith({
         success: false,
         error: 'Internal server error'
+      });
+    });
+  });
+
+  describe('getById', () => {
+    it('should return 200 with user when found', async () => {
+      // Arrange
+      const mockUser = new User('1', 'Alice Smith', 'alice@example.com');
+      const mockGetUserById = new MockGetUserById(mockUser) as unknown as GetUserById;
+      const mockGetUsers = new MockGetUsers([]) as unknown as GetUsers;
+      const controller = new UserController(mockGetUsers, undefined, undefined, undefined, mockGetUserById);
+
+      mockRequest = {
+        params: { id: '1' }
+      };
+
+      // Act
+      await controller.getById(mockRequest as Request, mockResponse as Response);
+
+      // Assert
+      expect(responseStatus).toHaveBeenCalledWith(200);
+      expect(responseJson).toHaveBeenCalledWith({
+        success: true,
+        data: mockUser
+      });
+    });
+
+    it('should return 404 when user not found', async () => {
+      // Arrange
+      const mockGetUserById = new MockGetUserById(null) as unknown as GetUserById;
+      const mockGetUsers = new MockGetUsers([]) as unknown as GetUsers;
+      const controller = new UserController(mockGetUsers, undefined, undefined, undefined, mockGetUserById);
+
+      mockRequest = {
+        params: { id: '999' }
+      };
+
+      // Act
+      await controller.getById(mockRequest as Request, mockResponse as Response);
+
+      // Assert
+      expect(responseStatus).toHaveBeenCalledWith(404);
+      expect(responseJson).toHaveBeenCalledWith({
+        success: false,
+        error: 'User not found'
+      });
+    });
+
+    it('should return 500 when use case throws error', async () => {
+      // Arrange
+      const mockGetUserById = new MockGetUserById(new Error('Database error')) as unknown as GetUserById;
+      const mockGetUsers = new MockGetUsers([]) as unknown as GetUsers;
+      const controller = new UserController(mockGetUsers, undefined, undefined, undefined, mockGetUserById);
+
+      mockRequest = {
+        params: { id: '1' }
+      };
+
+      // Act
+      await controller.getById(mockRequest as Request, mockResponse as Response);
+
+      // Assert
+      expect(responseStatus).toHaveBeenCalledWith(500);
+      expect(responseJson).toHaveBeenCalledWith({
+        success: false,
+        error: 'Internal server error'
+      });
+    });
+
+    it('should return user in correct JSON format', async () => {
+      // Arrange
+      const mockUser = new User('123', 'Test User', 'test@example.com');
+      const mockGetUserById = new MockGetUserById(mockUser) as unknown as GetUserById;
+      const mockGetUsers = new MockGetUsers([]) as unknown as GetUsers;
+      const controller = new UserController(mockGetUsers, undefined, undefined, undefined, mockGetUserById);
+
+      mockRequest = {
+        params: { id: '123' }
+      };
+
+      // Act
+      await controller.getById(mockRequest as Request, mockResponse as Response);
+
+      // Assert
+      expect(responseJson).toHaveBeenCalledWith({
+        success: true,
+        data: expect.objectContaining({
+          id: '123',
+          name: 'Test User',
+          email: 'test@example.com'
+        })
       });
     });
   });

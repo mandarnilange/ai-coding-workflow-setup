@@ -1,15 +1,17 @@
-import { Request, Response } from 'express';
-import { GetUsers } from '../../application/use-cases/GetUsers';
-import { CreateUser } from '../../application/use-cases/CreateUser';
-import { UpdateUser } from '../../application/use-cases/UpdateUser';
-import { DeleteUser } from '../../application/use-cases/DeleteUser';
+import { Request, Response } from "express";
+import { GetUsers } from "../../application/use-cases/GetUsers";
+import { GetUserById } from "../../application/use-cases/GetUserById";
+import { CreateUser } from "../../application/use-cases/CreateUser";
+import { UpdateUser } from "../../application/use-cases/UpdateUser";
+import { DeleteUser } from "../../application/use-cases/DeleteUser";
 
 export class UserController {
   constructor(
     private readonly getUsersUseCase: GetUsers,
     private readonly createUserUseCase?: CreateUser,
     private readonly updateUserUseCase?: UpdateUser,
-    private readonly deleteUserUseCase?: DeleteUser
+    private readonly deleteUserUseCase?: DeleteUser,
+    private readonly getUserByIdUseCase?: GetUserById,
   ) {}
 
   async getAll(req: Request, res: Response): Promise<void> {
@@ -17,12 +19,12 @@ export class UserController {
       const users = await this.getUsersUseCase.execute();
       res.status(200).json({
         success: true,
-        data: users
+        data: users,
       });
     } catch (error: unknown) {
       res.status(500).json({
         success: false,
-        error: 'Internal server error'
+        error: "Internal server error",
       });
     }
   }
@@ -34,7 +36,7 @@ export class UserController {
       if (!name || !email) {
         res.status(400).json({
           success: false,
-          error: 'Name and email are required'
+          error: "Name and email are required",
         });
         return;
       }
@@ -42,12 +44,12 @@ export class UserController {
       const user = await this.createUserUseCase!.execute(name, email);
       res.status(201).json({
         success: true,
-        data: user
+        data: user,
       });
     } catch (error: unknown) {
       res.status(500).json({
         success: false,
-        error: 'Internal server error'
+        error: "Internal server error",
       });
     }
   }
@@ -62,19 +64,19 @@ export class UserController {
       if (!user) {
         res.status(404).json({
           success: false,
-          error: 'User not found'
+          error: "User not found",
         });
         return;
       }
 
       res.status(200).json({
         success: true,
-        data: user
+        data: user,
       });
     } catch (error: unknown) {
       res.status(500).json({
         success: false,
-        error: 'Internal server error'
+        error: "Internal server error",
       });
     }
   }
@@ -88,7 +90,7 @@ export class UserController {
       if (!deleted) {
         res.status(404).json({
           success: false,
-          error: 'User not found'
+          error: "User not found",
         });
         return;
       }
@@ -97,7 +99,33 @@ export class UserController {
     } catch (error: unknown) {
       res.status(500).json({
         success: false,
-        error: 'Internal server error'
+        error: "Internal server error",
+      });
+    }
+  }
+
+  async getById(req: Request, res: Response): Promise<void> {
+    try {
+      const { id } = req.params;
+
+      const user = await this.getUserByIdUseCase!.execute(id);
+
+      if (!user) {
+        res.status(404).json({
+          success: false,
+          error: "User not found",
+        });
+        return;
+      }
+
+      res.status(200).json({
+        success: true,
+        data: user,
+      });
+    } catch (error: unknown) {
+      res.status(500).json({
+        success: false,
+        error: "Internal server error",
       });
     }
   }
