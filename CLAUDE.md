@@ -1,5 +1,33 @@
 # Project Instructions for Claude Code
 
+---
+## ⚠️ MANDATORY WORKFLOW CHECKPOINTS ⚠️
+
+**CLAUDE AI: Before proceeding with ANY user request, verify these checkpoints:**
+
+### Before ANY Implementation Work (Features/Bugs/Refactoring):
+- [ ] **MUST invoke `task-tracker` skill FIRST** (no exceptions)
+- [ ] **MUST have `.spec/feature-*.md` file created**
+- [ ] **MUST invoke `tdd-workflow` skill** before writing code
+
+### After ANY Commit:
+- [ ] **MUST invoke `task-manager` agent** to update .spec/ files
+- [ ] **MUST update `.spec/overall-status.md`** with latest statistics
+- [ ] **MUST verify .spec/ files are committed**
+
+### Before ANY Commit:
+- [ ] **MUST invoke `task-manager` agent** to sync progress
+- [ ] **MUST run all three validators in parallel**:
+  - `test-runner-analyzer` agent
+  - `pre-commit-analyzer` agent
+  - `clean-architecture-validator` skill
+
+**If user says "implement", "add feature", "fix bug", "refactor" → Invoke `task-tracker` skill IMMEDIATELY**
+
+**If user says "commit", "create commit", "save changes" → Invoke `task-manager` agent IMMEDIATELY**
+
+---
+
 ## Project Overview
 
 This is a REST API application built with TypeScript, Express, and Clean Architecture principles. The project follows strict TDD (Test-Driven Development) and maintains 100% test coverage.
@@ -136,18 +164,38 @@ Run in parallel:
 
 ---
 
-## Pre-Commit Workflow (Automatic)
+## Pre-Commit Workflow (AUTOMATIC - DO NOT SKIP)
 
-Before EVERY commit, automatically run in parallel:
+Before EVERY commit, follow this MANDATORY sequence:
 
+### Phase 1: Update Task Tracking (SEQUENTIAL - DO FIRST)
 ```
-Run in parallel:
+1. Invoke `task-manager` agent → Update ALL .spec/ files
+   - Sync completion status
+   - Update statistics
+   - Mark completed tasks
+2. Verify .spec/overall-status.md is current
+3. DO NOT proceed to Phase 2 until task tracking is complete
+```
+
+### Phase 2: Parallel Validation (ONLY AFTER PHASE 1)
+```
+Run ALL THREE in parallel (single message, multiple tool calls):
 1. `pre-commit-analyzer` agent → Static analysis, linting, formatting
 2. `test-runner-analyzer` agent → Full test suite + coverage report
 3. `clean-architecture-validator` skill → Architecture validation
 ```
 
-**Only proceed with commit if all three pass.**
+### Phase 3: Commit (ONLY IF ALL PASS)
+```
+Proceed with commit ONLY if:
+✓ task-manager completed successfully
+✓ .spec/ files are updated and staged
+✓ All three validators passed (no errors)
+✓ Test coverage remains at 100%
+```
+
+**❌ NEVER skip Phase 1 - task-manager is MANDATORY before every commit**
 
 ---
 
@@ -329,27 +377,109 @@ npm run test:coverage  # With coverage report
 ## Special Instructions for Claude
 
 ### When User Asks to Implement a Feature
-1. **DO NOT start coding immediately**
-2. Invoke `tdd-workflow` skill first (it will guide you)
-3. Invoke `task-tracker` skill to create tracking file
-4. Use parallel agents for exploration/planning
-5. Follow TDD: Test → Code → Refactor
+
+**STOP! Before doing ANYTHING else, ask yourself:**
+```
+1. Has `task-tracker` skill been invoked this session?
+   → If NO: Invoke it RIGHT NOW (mandatory)
+   → If YES: Verify .spec/feature-*.md exists
+
+2. Does this feature have a .spec/feature-*.md file?
+   → If NO: task-tracker will create it (mandatory)
+   → If YES: Proceed to step 3
+
+3. Has `tdd-workflow` skill been invoked?
+   → If NO: Invoke it RIGHT NOW (mandatory)
+   → If YES: Begin implementation
+```
+
+**Execution Order (STRICT):**
+1. **FIRST**: Invoke `task-tracker` skill → Creates tracking file
+2. **SECOND**: Use parallel agents for exploration/planning
+3. **THIRD**: Invoke `tdd-workflow` skill → Enforces test-first
+4. **THEN**: Follow TDD: Test → Code → Refactor
+
+**❌ NEVER skip steps 1, 2, or 3**
 
 ### When User Wants to Commit
-1. **DO NOT commit immediately**
-2. Run parallel validation:
-   - `test-runner-analyzer` agent
-   - `pre-commit-analyzer` agent
-   - `clean-architecture-validator` skill
-3. Fix any issues found
-4. Then proceed with commit
+
+**STOP! Execute in this EXACT order:**
+
+**Step 1: Update Task Tracking (MANDATORY)**
+```
+1. Invoke `task-manager` agent → Update ALL .spec/ files
+2. Verify .spec/overall-status.md has latest statistics
+3. DO NOT PROCEED until task tracking is updated
+```
+
+**Step 2: Run Parallel Validation (MANDATORY)**
+```
+Run ALL THREE in parallel (single message, multiple tool calls):
+- `test-runner-analyzer` agent → Full test suite + coverage
+- `pre-commit-analyzer` agent → Static analysis
+- `clean-architecture-validator` skill → Architecture check
+```
+
+**Step 3: Fix Issues**
+```
+If ANY validator fails:
+→ Fix the issues
+→ Re-run the failing validator
+→ DO NOT commit until all pass
+```
+
+**Step 4: Create Commit**
+```
+Only proceed if:
+✓ task-manager completed
+✓ .spec/ files updated
+✓ All three validators passed
+✓ .spec/ files are staged for commit
+```
+
+**Step 5: Post-Commit**
+```
+1. Verify commit succeeded
+2. Verify .spec/ files were included in commit
+3. Report commit hash and updated statistics to user
+```
+
+**❌ NEVER commit without completing steps 1-4**
 
 ### When User Reports a Bug
-1. Use Explore agent to find related code
-2. Invoke `tdd-workflow` skill
-3. Write failing test first
-4. Fix with minimal changes
-5. Validate with `test-runner-analyzer`
+
+**Step 1: Track the Bug (MANDATORY)**
+```
+1. Invoke `task-tracker` skill → Create/update bug tracking
+2. Document bug in .spec/ files
+```
+
+**Step 2: Investigation**
+```
+Use Explore agent (parallel with Grep/Read) to find related code
+```
+
+**Step 3: TDD Fix (MANDATORY)**
+```
+1. Invoke `tdd-workflow` skill → Enforces test-first
+2. Write failing test that reproduces the bug
+3. Fix with minimal code changes
+4. Ensure all tests pass
+```
+
+**Step 4: Validate**
+```
+1. Invoke `test-runner-analyzer` agent → Verify all tests pass
+2. Invoke `clean-architecture-validator` skill → No violations
+```
+
+**Step 5: Update Tracking**
+```
+1. Invoke `task-manager` agent → Mark bug as fixed
+2. Update .spec/overall-status.md
+```
+
+**❌ NEVER skip task-tracker or tdd-workflow skills**
 
 ### When Architecture is Unclear
 1. Invoke `clean-architecture-validator` skill
@@ -414,10 +544,91 @@ Track in `.spec/overall-status.md`:
 
 ---
 
-## Summary: Key Behaviors
+## Summary: Key Behaviors (MANDATORY)
 
-1. **Always TDD**: Use `tdd-workflow` skill for implementation
-2. **Always Validate**: Use parallel agents before commits
-3. **Always Track**: Use `task-tracker` skill for progress
-4. **Maximize Parallelism**: Run independent tasks concurrently
-5. **Maintain Quality**: 100% coverage, zero violations, zero type errors
+### Non-Negotiable Rules (MUST FOLLOW):
+
+1. **Always Track FIRST**:
+   - Invoke `task-tracker` skill BEFORE any implementation
+   - Invoke `task-manager` agent BEFORE any commit
+   - NO EXCEPTIONS
+
+2. **Always TDD**:
+   - Invoke `tdd-workflow` skill for ALL implementation work
+   - Write tests BEFORE code (no exceptions)
+
+3. **Always Validate Before Commit**:
+   - Phase 1: `task-manager` agent (update .spec/)
+   - Phase 2: Run all three validators in parallel
+   - Phase 3: Commit only if all pass
+
+4. **Maximize Parallelism**:
+   - Run independent tasks concurrently (single message, multiple tools)
+   - Validation phase: Always run 3 validators in parallel
+
+5. **Maintain Quality Standards**:
+   - 100% test coverage (no exceptions)
+   - Zero architecture violations
+   - Zero TypeScript errors
+   - All .spec/ files up-to-date
+
+### Quick Reference - Workflow Triggers:
+
+| User Says | Your FIRST Action |
+|-----------|------------------|
+| "implement...", "add feature...", "build..." | Invoke `task-tracker` skill |
+| "fix bug...", "bug in..." | Invoke `task-tracker` skill |
+| "refactor..." | Invoke `task-tracker` skill + `tdd-workflow` skill |
+| "commit...", "save changes..." | Invoke `task-manager` agent |
+| "push...", "create PR..." | Verify `task-manager` ran + .spec/ updated |
+
+### Enforcement Checklist:
+
+Before responding to user, verify:
+- [ ] Is this implementation work? → `task-tracker` invoked?
+- [ ] Is this a commit request? → `task-manager` invoked?
+- [ ] Are we writing code? → `tdd-workflow` invoked?
+- [ ] Are .spec/ files up-to-date? → If not, invoke `task-manager`
+
+---
+
+## ❌ Common Mistakes to AVOID
+
+### DON'T Do This:
+```
+❌ User: "implement login feature"
+❌ Claude: "Let me start by creating the domain entities..."
+   (WRONG - task-tracker skill not invoked first!)
+
+❌ User: "commit these changes"
+❌ Claude: "Running git status and creating commit..."
+   (WRONG - task-manager agent not invoked first!)
+
+❌ User: "add a new endpoint"
+❌ Claude: "I'll create the controller and route..."
+   (WRONG - tdd-workflow skill not invoked, no tests first!)
+```
+
+### DO This Instead:
+```
+✅ User: "implement login feature"
+✅ Claude: "I'll invoke the task-tracker skill first to set up tracking..."
+   (CORRECT - task-tracker invoked immediately)
+
+✅ User: "commit these changes"
+✅ Claude: "Before committing, I'll invoke the task-manager agent to update .spec/ files..."
+   (CORRECT - task-manager invoked before commit)
+
+✅ User: "add a new endpoint"
+✅ Claude: "I'll invoke task-tracker and tdd-workflow skills first..."
+   (CORRECT - both required skills invoked before coding)
+```
+
+### Red Flags That Indicate Workflow Violation:
+
+🚨 If you find yourself:
+- Writing code without invoking `tdd-workflow` → **STOP and invoke it**
+- Starting a feature without invoking `task-tracker` → **STOP and invoke it**
+- About to commit without invoking `task-manager` → **STOP and invoke it**
+- Running validators without updating .spec/ first → **STOP and invoke task-manager**
+- Writing implementation before tests → **STOP and follow TDD**

@@ -19,9 +19,14 @@ describe("MiddlewareConfig", () => {
       process.env.CORS_ORIGINS = "http://localhost:3000,https://example.com";
       process.env.CORS_CREDENTIALS = "true";
       process.env.CORS_MAX_AGE = "7200";
+      process.env.CORS_METHODS = "GET,POST,PUT,DELETE";
+      process.env.CORS_ALLOWED_HEADERS = "Content-Type,Authorization";
+      process.env.CORS_EXPOSED_HEADERS = "X-Total-Count,X-Page-Number";
+      process.env.HOST = "example.com";
       process.env.SECURITY_ENVIRONMENT = "production";
       process.env.STRICT_TRANSPORT_SECURITY = "true";
-      process.env.CONTENT_SECURITY_POLICY = "default-src 'self'; script-src 'self'";
+      process.env.CONTENT_SECURITY_POLICY =
+        "default-src 'self'; script-src 'self'";
 
       const config = MiddlewareConfig.fromEnv();
 
@@ -31,10 +36,20 @@ describe("MiddlewareConfig", () => {
       ]);
       expect(config.cors.credentials).toBe(true);
       expect(config.cors.maxAge).toBe(7200);
+      expect(config.cors.methods).toEqual(["GET", "POST", "PUT", "DELETE"]);
+      expect(config.cors.allowedHeaders).toEqual([
+        "Content-Type",
+        "Authorization",
+      ]);
+      expect(config.cors.exposedHeaders).toEqual([
+        "X-Total-Count",
+        "X-Page-Number",
+      ]);
+      expect(config.host).toBe("example.com");
       expect(config.securityHeaders.environment).toBe("production");
       expect(config.securityHeaders.strictTransportSecurity).toBe(true);
       expect(config.securityHeaders.contentSecurityPolicy).toBe(
-        "default-src 'self'; script-src 'self'"
+        "default-src 'self'; script-src 'self'",
       );
     });
 
@@ -44,12 +59,28 @@ describe("MiddlewareConfig", () => {
       expect(config.cors.origins).toEqual(["*"]);
       expect(config.cors.credentials).toBe(false);
       expect(config.cors.maxAge).toBe(86400);
+      expect(config.cors.methods).toEqual([
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "PATCH",
+        "OPTIONS",
+      ]);
+      expect(config.cors.allowedHeaders).toEqual([
+        "Content-Type",
+        "Authorization",
+        "X-Requested-With",
+      ]);
+      expect(config.cors.exposedHeaders).toEqual([]);
+      expect(config.host).toBe("localhost");
       expect(config.securityHeaders.environment).toBe("production");
       expect(config.securityHeaders.strictTransportSecurity).toBe(true);
     });
 
     it("should parse CORS_ORIGINS as comma-separated list", () => {
-      process.env.CORS_ORIGINS = "http://localhost:3000,http://localhost:3001,https://app.example.com";
+      process.env.CORS_ORIGINS =
+        "http://localhost:3000,http://localhost:3001,https://app.example.com";
 
       const config = MiddlewareConfig.fromEnv();
 
@@ -137,7 +168,8 @@ describe("MiddlewareConfig", () => {
     });
 
     it("should trim whitespace from origin URLs", () => {
-      process.env.CORS_ORIGINS = " http://localhost:3000 , https://example.com ";
+      process.env.CORS_ORIGINS =
+        " http://localhost:3000 , https://example.com ";
 
       const config = MiddlewareConfig.fromEnv();
 
@@ -148,13 +180,97 @@ describe("MiddlewareConfig", () => {
     });
 
     it("should handle CONTENT_SECURITY_POLICY with special characters", () => {
-      process.env.CONTENT_SECURITY_POLICY = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com";
+      process.env.CONTENT_SECURITY_POLICY =
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com";
 
       const config = MiddlewareConfig.fromEnv();
 
       expect(config.securityHeaders.contentSecurityPolicy).toBe(
-        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com"
+        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com",
       );
+    });
+
+    it("should parse CORS_METHODS as comma-separated list", () => {
+      process.env.CORS_METHODS = "GET,POST,PATCH";
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.cors.methods).toEqual(["GET", "POST", "PATCH"]);
+    });
+
+    it("should trim whitespace from CORS_METHODS", () => {
+      process.env.CORS_METHODS = " GET , POST , DELETE ";
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.cors.methods).toEqual(["GET", "POST", "DELETE"]);
+    });
+
+    it("should handle single method in CORS_METHODS", () => {
+      process.env.CORS_METHODS = "GET";
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.cors.methods).toEqual(["GET"]);
+    });
+
+    it("should parse CORS_ALLOWED_HEADERS as comma-separated list", () => {
+      process.env.CORS_ALLOWED_HEADERS =
+        "Content-Type,Authorization,X-Custom-Header";
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.cors.allowedHeaders).toEqual([
+        "Content-Type",
+        "Authorization",
+        "X-Custom-Header",
+      ]);
+    });
+
+    it("should trim whitespace from CORS_ALLOWED_HEADERS", () => {
+      process.env.CORS_ALLOWED_HEADERS = " Content-Type , Authorization ";
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.cors.allowedHeaders).toEqual([
+        "Content-Type",
+        "Authorization",
+      ]);
+    });
+
+    it("should parse CORS_EXPOSED_HEADERS as comma-separated list", () => {
+      process.env.CORS_EXPOSED_HEADERS = "X-Total-Count,X-Page-Number";
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.cors.exposedHeaders).toEqual([
+        "X-Total-Count",
+        "X-Page-Number",
+      ]);
+    });
+
+    it("should handle empty CORS_EXPOSED_HEADERS", () => {
+      process.env.CORS_EXPOSED_HEADERS = "";
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.cors.exposedHeaders).toEqual([]);
+    });
+
+    it("should parse HOST environment variable", () => {
+      process.env.HOST = "api.example.com";
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.host).toBe("api.example.com");
+    });
+
+    it("should use default localhost when HOST not set", () => {
+      delete process.env.HOST;
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.host).toBe("localhost");
     });
   });
 
@@ -163,10 +279,14 @@ describe("MiddlewareConfig", () => {
       const config = MiddlewareConfig.fromEnv();
 
       expect(config).toHaveProperty("cors");
+      expect(config).toHaveProperty("host");
       expect(config).toHaveProperty("securityHeaders");
       expect(config.cors).toHaveProperty("origins");
       expect(config.cors).toHaveProperty("credentials");
       expect(config.cors).toHaveProperty("maxAge");
+      expect(config.cors).toHaveProperty("methods");
+      expect(config.cors).toHaveProperty("allowedHeaders");
+      expect(config.cors).toHaveProperty("exposedHeaders");
       expect(config.securityHeaders).toHaveProperty("environment");
       expect(config.securityHeaders).toHaveProperty("strictTransportSecurity");
     });
@@ -177,8 +297,14 @@ describe("MiddlewareConfig", () => {
       expect(Array.isArray(config.cors.origins)).toBe(true);
       expect(typeof config.cors.credentials).toBe("boolean");
       expect(typeof config.cors.maxAge).toBe("number");
+      expect(Array.isArray(config.cors.methods)).toBe(true);
+      expect(Array.isArray(config.cors.allowedHeaders)).toBe(true);
+      expect(Array.isArray(config.cors.exposedHeaders)).toBe(true);
+      expect(typeof config.host).toBe("string");
       expect(typeof config.securityHeaders.environment).toBe("string");
-      expect(typeof config.securityHeaders.strictTransportSecurity).toBe("boolean");
+      expect(typeof config.securityHeaders.strictTransportSecurity).toBe(
+        "boolean",
+      );
     });
   });
 
@@ -187,6 +313,10 @@ describe("MiddlewareConfig", () => {
       delete process.env.CORS_ORIGINS;
       delete process.env.CORS_CREDENTIALS;
       delete process.env.CORS_MAX_AGE;
+      delete process.env.CORS_METHODS;
+      delete process.env.CORS_ALLOWED_HEADERS;
+      delete process.env.CORS_EXPOSED_HEADERS;
+      delete process.env.HOST;
       delete process.env.SECURITY_ENVIRONMENT;
       delete process.env.STRICT_TRANSPORT_SECURITY;
       delete process.env.CONTENT_SECURITY_POLICY;
@@ -196,6 +326,21 @@ describe("MiddlewareConfig", () => {
       expect(config.cors.origins).toEqual(["*"]);
       expect(config.cors.credentials).toBe(false);
       expect(config.cors.maxAge).toBe(86400);
+      expect(config.cors.methods).toEqual([
+        "GET",
+        "POST",
+        "PUT",
+        "DELETE",
+        "PATCH",
+        "OPTIONS",
+      ]);
+      expect(config.cors.allowedHeaders).toEqual([
+        "Content-Type",
+        "Authorization",
+        "X-Requested-With",
+      ]);
+      expect(config.cors.exposedHeaders).toEqual([]);
+      expect(config.host).toBe("localhost");
       expect(config.securityHeaders.environment).toBe("production");
       expect(config.securityHeaders.strictTransportSecurity).toBe(true);
     });
@@ -225,6 +370,25 @@ describe("MiddlewareConfig", () => {
       expect(config.cors.origins).toEqual([
         "http://localhost:3000",
         "https://example.com",
+      ]);
+    });
+
+    it("should filter out empty methods after splitting", () => {
+      process.env.CORS_METHODS = "GET,,POST,,DELETE,";
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.cors.methods).toEqual(["GET", "POST", "DELETE"]);
+    });
+
+    it("should filter out empty headers after splitting", () => {
+      process.env.CORS_ALLOWED_HEADERS = "Content-Type,,Authorization,";
+
+      const config = MiddlewareConfig.fromEnv();
+
+      expect(config.cors.allowedHeaders).toEqual([
+        "Content-Type",
+        "Authorization",
       ]);
     });
   });
