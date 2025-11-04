@@ -1,9 +1,9 @@
 import request from 'supertest';
 import express, { Express } from 'express';
-import { Container } from '../di/container';
-import { createUserRoutes } from '../presentation/routes/userRoutes';
-import { createCorsMiddleware } from '../infrastructure/middleware/CorsMiddleware';
-import { createSecurityHeadersMiddleware } from '../infrastructure/middleware/SecurityHeadersMiddleware';
+import { Container } from '../../src/di/container';
+import { createUserRoutes } from '../../src/presentation/routes/userRoutes';
+import { createCorsMiddleware } from '../../src/infrastructure/middleware/CorsMiddleware';
+import { createSecurityHeadersMiddleware } from '../../src/infrastructure/middleware/SecurityHeadersMiddleware';
 
 /**
  * E2E API Tests

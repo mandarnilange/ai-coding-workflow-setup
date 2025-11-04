@@ -1,5 +1,5 @@
-import { Container } from './container';
-import { UserController } from '../presentation/controllers/UserController';
+import { Container } from '../../src/di/container';
+import { UserController } from '../../src/presentation/controllers/UserController';
 
 describe('Dependency Injection Container', () => {
   describe('Singleton Pattern', () => {

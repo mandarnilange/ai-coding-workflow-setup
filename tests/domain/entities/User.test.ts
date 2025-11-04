@@ -62,4 +62,4 @@ describe('User Entity', () => {
 });
 
 // Import will be added - this is the entity we'll create
-import { User } from './User';
+import { User } from '../../../src/domain/entities/User';

@@ -1,4 +1,4 @@
-import { InMemoryUserRepository } from './InMemoryUserRepository';
+import { InMemoryUserRepository } from '../../../src/infrastructure/repositories/InMemoryUserRepository';
 
 describe('InMemoryUserRepository', () => {
   let repository: InMemoryUserRepository;

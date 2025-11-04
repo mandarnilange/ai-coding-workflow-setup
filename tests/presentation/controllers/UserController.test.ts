@@ -1,11 +1,11 @@
 import { Request, Response } from 'express';
-import { UserController } from './UserController';
-import { GetUsers } from '../../application/use-cases/GetUsers';
-import { GetUserById } from '../../application/use-cases/GetUserById';
-import { CreateUser } from '../../application/use-cases/CreateUser';
-import { UpdateUser } from '../../application/use-cases/UpdateUser';
-import { DeleteUser } from '../../application/use-cases/DeleteUser';
-import { User } from '../../domain/entities/User';
+import { UserController } from '../../../src/presentation/controllers/UserController';
+import { GetUsers } from '../../../src/application/use-cases/GetUsers';
+import { GetUserById } from '../../../src/application/use-cases/GetUserById';
+import { CreateUser } from '../../../src/application/use-cases/CreateUser';
+import { UpdateUser } from '../../../src/application/use-cases/UpdateUser';
+import { DeleteUser } from '../../../src/application/use-cases/DeleteUser';
+import { User } from '../../../src/domain/entities/User';
 
 // Mock GetUsers use case that implements the same interface
 class MockGetUsers implements Pick<GetUsers, 'execute'> {

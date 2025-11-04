@@ -1,15 +1,18 @@
 # Project Overall Status
 
-**Last Updated**: 2025-11-04 17:30:00
+**Last Updated**: 2025-11-04 17:35:00
 **Last Commit**: e00367b (refactor: extract hardcoded values to environment variables) + access logging feature
 
 ## Summary
 - Total Features: 7
 - Completed: 7 (100%)
-- In Progress: 0
+- In Progress: 1
 - Blocked: 0
 
 ## Active Work
+
+### In Progress
+1. [Refactor: Move Tests to /tests Folder](refactor-move-tests-to-tests-folder.md) - **7%** 🔄 (Started 2025-11-04, 1/15 tasks)
 
 ### Recently Completed (Latest)
 1. [Feature: Access Logging Middleware](feature-access-logging.md) - **100%** ✅ (Completed 2025-11-04, 34/34 tasks)

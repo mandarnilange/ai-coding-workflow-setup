@@ -1,6 +1,6 @@
-import { GetUsers } from './GetUsers';
-import { UserRepository } from '../../domain/repositories/UserRepository';
-import { User } from '../../domain/entities/User';
+import { GetUsers } from '../../../src/application/use-cases/GetUsers';
+import { UserRepository } from '../../../src/domain/repositories/UserRepository';
+import { User } from '../../../src/domain/entities/User';
 
 // Mock repository for testing
 class MockUserRepository implements UserRepository {

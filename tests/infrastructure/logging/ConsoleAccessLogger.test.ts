@@ -1,5 +1,5 @@
-import { ConsoleAccessLogger } from "./ConsoleAccessLogger";
-import { AccessLogEntry } from "./types";
+import { ConsoleAccessLogger } from "../../../src/infrastructure/logging/ConsoleAccessLogger";
+import { AccessLogEntry } from "../../../src/infrastructure/logging/types";
 
 describe("ConsoleAccessLogger", () => {
   let consoleLogSpy: jest.SpyInstance;

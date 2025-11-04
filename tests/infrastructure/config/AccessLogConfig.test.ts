@@ -1,4 +1,4 @@
-import { AccessLogConfig, AccessLogConfigType } from "./AccessLogConfig";
+import { AccessLogConfig, AccessLogConfigType } from "../../../src/infrastructure/config/AccessLogConfig";
 
 describe("AccessLogConfig", () => {
   const originalEnv = process.env;

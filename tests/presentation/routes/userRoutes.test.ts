@@ -1,6 +1,6 @@
 import { Router } from 'express';
-import { createUserRoutes } from './userRoutes';
-import { UserController } from '../controllers/UserController';
+import { createUserRoutes } from '../../../src/presentation/routes/userRoutes';
+import { UserController } from '../../../src/presentation/controllers/UserController';
 
 describe('User Routes', () => {
   let mockController: jest.Mocked<UserController>;

@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { createCorsMiddleware } from "./CorsMiddleware";
+import { createCorsMiddleware } from "../../../src/infrastructure/middleware/CorsMiddleware";
 
 describe("CorsMiddleware", () => {
   let mockRequest: Partial<Request>;

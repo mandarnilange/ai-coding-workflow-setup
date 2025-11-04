@@ -1,6 +1,6 @@
-import { UpdateUser } from './UpdateUser';
-import { UserRepository } from '../../domain/repositories/UserRepository';
-import { User } from '../../domain/entities/User';
+import { UpdateUser } from '../../../src/application/use-cases/UpdateUser';
+import { UserRepository } from '../../../src/domain/repositories/UserRepository';
+import { User } from '../../../src/domain/entities/User';
 
 describe('UpdateUser Use Case', () => {
   let mockRepository: jest.Mocked<UserRepository>;

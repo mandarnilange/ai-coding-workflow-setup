@@ -1,4 +1,4 @@
-import { MiddlewareConfig } from "./MiddlewareConfig";
+import { MiddlewareConfig } from "../../../src/infrastructure/config/MiddlewareConfig";
 
 describe("MiddlewareConfig", () => {
   const originalEnv = process.env;

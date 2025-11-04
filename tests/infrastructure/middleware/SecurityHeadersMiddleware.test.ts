@@ -1,5 +1,5 @@
 import { Request, Response, NextFunction } from "express";
-import { createSecurityHeadersMiddleware } from "./SecurityHeadersMiddleware";
+import { createSecurityHeadersMiddleware } from "../../../src/infrastructure/middleware/SecurityHeadersMiddleware";
 
 describe("SecurityHeadersMiddleware", () => {
   let mockRequest: Partial<Request>;

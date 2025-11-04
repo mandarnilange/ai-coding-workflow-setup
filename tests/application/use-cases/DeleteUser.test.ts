@@ -1,5 +1,5 @@
-import { DeleteUser } from './DeleteUser';
-import { UserRepository } from '../../domain/repositories/UserRepository';
+import { DeleteUser } from '../../../src/application/use-cases/DeleteUser';
+import { UserRepository } from '../../../src/domain/repositories/UserRepository';
 
 describe('DeleteUser Use Case', () => {
   let mockRepository: jest.Mocked<UserRepository>;

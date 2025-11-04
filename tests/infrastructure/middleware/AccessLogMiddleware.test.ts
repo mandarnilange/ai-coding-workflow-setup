@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from "express";
-import { createAccessLogMiddleware } from "./AccessLogMiddleware";
-import { AccessLogger, AccessLogEntry } from "../logging/types";
+import { createAccessLogMiddleware } from "../../../src/infrastructure/middleware/AccessLogMiddleware";
+import { AccessLogger, AccessLogEntry } from "../../../src/infrastructure/logging/types";
 
 describe("AccessLogMiddleware", () => {
   let mockLogger: jest.Mocked<AccessLogger>;

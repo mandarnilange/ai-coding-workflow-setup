@@ -1,5 +1,5 @@
-import { FileAccessLogger } from "./FileAccessLogger";
-import { AccessLogEntry } from "./types";
+import { FileAccessLogger } from "../../../src/infrastructure/logging/FileAccessLogger";
+import { AccessLogEntry } from "../../../src/infrastructure/logging/types";
 import * as fs from "fs";
 import * as path from "path";
 
