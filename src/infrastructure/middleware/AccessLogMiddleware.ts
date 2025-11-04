@@ -1,0 +1,49 @@
+import { Request, Response, NextFunction } from "express";
+import { AccessLogger, AccessLogEntry } from "../logging/types";
+
+/**
+ * Creates access log middleware
+ * @param logger The access logger implementation to use
+ * @returns Express middleware function
+ */
+export function createAccessLogMiddleware(logger: AccessLogger) {
+  return (req: Request, res: Response, next: NextFunction): void => {
+    const startTime = Date.now();
+    let responseBody: any = null;
+
+    // Capture response body by intercepting res.json()
+    const originalJson = res.json.bind(res);
+    res.json = function (body: any): Response {
+      responseBody = body;
+      return originalJson(body);
+    };
+
+    // Capture response body by intercepting res.send()
+    const originalSend = res.send.bind(res);
+    res.send = function (body: any): Response {
+      responseBody = body;
+      return originalSend(body);
+    };
+
+    // Log after response is finished
+    res.on("finish", () => {
+      const responseTime = Date.now() - startTime;
+
+      const entry: AccessLogEntry = {
+        timestamp: new Date().toISOString(),
+        method: req.method,
+        url: req.url,
+        statusCode: res.statusCode,
+        responseTime,
+        ip: req.ip || "",
+        userAgent: (req.headers["user-agent"] as string) || "",
+        requestBody: req.body !== undefined ? req.body : null,
+        responseBody,
+      };
+
+      logger.log(entry);
+    });
+
+    next();
+  };
+}

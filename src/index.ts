@@ -4,7 +4,12 @@ import { Container } from "./di/container";
 import { createUserRoutes } from "./presentation/routes/userRoutes";
 import { createCorsMiddleware } from "./infrastructure/middleware/CorsMiddleware";
 import { createSecurityHeadersMiddleware } from "./infrastructure/middleware/SecurityHeadersMiddleware";
+import { createAccessLogMiddleware } from "./infrastructure/middleware/AccessLogMiddleware";
 import { MiddlewareConfig } from "./infrastructure/config/MiddlewareConfig";
+import { AccessLogConfig } from "./infrastructure/config/AccessLogConfig";
+import { ConsoleAccessLogger } from "./infrastructure/logging/ConsoleAccessLogger";
+import { FileAccessLogger } from "./infrastructure/logging/FileAccessLogger";
+import { AccessLogger } from "./infrastructure/logging/types";
 
 // Load environment variables from .env file
 dotenv.config();
@@ -16,7 +21,21 @@ const PORT = process.env.PORT || 3000;
 const middlewareConfig = MiddlewareConfig.fromEnv();
 const HOST = middlewareConfig.host;
 
-// Middleware (order matters: CORS -> Security Headers -> Body Parser)
+// Load access log configuration
+const accessLogConfig = AccessLogConfig.fromEnv();
+
+// Create access logger based on configuration
+let accessLogger: AccessLogger;
+if (accessLogConfig.provider === "file") {
+  accessLogger = new FileAccessLogger(accessLogConfig.filePath);
+} else {
+  accessLogger = new ConsoleAccessLogger();
+}
+
+// Middleware (order matters: Access Log -> CORS -> Security Headers -> Body Parser)
+if (accessLogConfig.enabled) {
+  app.use(createAccessLogMiddleware(accessLogger));
+}
 app.use(createCorsMiddleware(middlewareConfig.cors));
 app.use(createSecurityHeadersMiddleware(middlewareConfig.securityHeaders));
 app.use(express.json());
