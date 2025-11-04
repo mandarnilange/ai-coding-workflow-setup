@@ -2,6 +2,8 @@ import request from 'supertest';
 import express, { Express } from 'express';
 import { Container } from '../di/container';
 import { createUserRoutes } from '../presentation/routes/userRoutes';
+import { createCorsMiddleware } from '../infrastructure/middleware/CorsMiddleware';
+import { createSecurityHeadersMiddleware } from '../infrastructure/middleware/SecurityHeadersMiddleware';
 
 /**
  * E2E API Tests
@@ -34,6 +36,10 @@ describe('E2E API Tests', () => {
   beforeEach(() => {
     // Create new Express app instance
     app = express();
+
+    // Apply middleware (same order as in index.ts)
+    app.use(createCorsMiddleware({ origins: ['*'] }));
+    app.use(createSecurityHeadersMiddleware());
     app.use(express.json());
 
     // Get singleton container (shared in-memory repository with seeded data)
@@ -479,6 +485,187 @@ describe('E2E API Tests', () => {
         .expect(201);
 
       expect(response.body.success).toBe(true);
+    });
+  });
+
+  /**
+   * CORS Middleware Tests
+   */
+  describe('CORS Headers', () => {
+    it('should include CORS headers in GET responses', async () => {
+      const response = await request(app)
+        .get('/api/users')
+        .expect(200);
+
+      expect(response.headers['access-control-allow-origin']).toBe('*');
+    });
+
+    it('should include CORS headers in POST responses', async () => {
+      const response = await request(app)
+        .post('/api/users')
+        .send({ name: 'CORS Test', email: 'cors@test.com' })
+        .expect(201);
+
+      expect(response.headers['access-control-allow-origin']).toBe('*');
+    });
+
+    it('should include CORS headers in PUT responses', async () => {
+      // First create a user
+      const createResponse = await request(app)
+        .post('/api/users')
+        .send({ name: 'Update Test', email: 'update@test.com' });
+
+      const userId = createResponse.body.data.id;
+
+      const response = await request(app)
+        .put(`/api/users/${userId}`)
+        .send({ name: 'Updated Name', email: 'updated@test.com' })
+        .expect(200);
+
+      expect(response.headers['access-control-allow-origin']).toBe('*');
+    });
+
+    it('should include CORS headers in DELETE responses', async () => {
+      // First create a user
+      const createResponse = await request(app)
+        .post('/api/users')
+        .send({ name: 'Delete Test', email: 'delete@test.com' });
+
+      const userId = createResponse.body.data.id;
+
+      const response = await request(app)
+        .delete(`/api/users/${userId}`)
+        .expect(204);
+
+      expect(response.headers['access-control-allow-origin']).toBe('*');
+    });
+
+    it('should handle preflight OPTIONS requests', async () => {
+      const response = await request(app)
+        .options('/api/users')
+        .set('Origin', 'http://localhost:3000')
+        .expect(204);
+
+      expect(response.headers['access-control-allow-origin']).toBe('*');
+      expect(response.headers['access-control-allow-methods']).toBeDefined();
+      expect(response.headers['access-control-allow-headers']).toBeDefined();
+      expect(response.headers['access-control-max-age']).toBeDefined();
+    });
+
+    it('should include CORS headers in health check endpoint', async () => {
+      const response = await request(app)
+        .get('/health')
+        .expect(200);
+
+      expect(response.headers['access-control-allow-origin']).toBe('*');
+    });
+  });
+
+  /**
+   * Security Headers Middleware Tests
+   */
+  describe('Security Headers', () => {
+    it('should include all security headers in GET responses', async () => {
+      const response = await request(app)
+        .get('/api/users')
+        .expect(200);
+
+      // Verify all 7 security headers are present
+      expect(response.headers['x-content-type-options']).toBe('nosniff');
+      expect(response.headers['x-frame-options']).toBe('DENY');
+      expect(response.headers['x-xss-protection']).toBe('1; mode=block');
+      expect(response.headers['strict-transport-security']).toBe('max-age=31536000; includeSubDomains');
+      expect(response.headers['content-security-policy']).toBe("default-src 'self'");
+      expect(response.headers['referrer-policy']).toBe('no-referrer');
+      expect(response.headers['permissions-policy']).toBe('geolocation=(), microphone=(), camera=()');
+    });
+
+    it('should include security headers in POST responses', async () => {
+      const response = await request(app)
+        .post('/api/users')
+        .send({ name: 'Security Test', email: 'security@test.com' })
+        .expect(201);
+
+      expect(response.headers['x-content-type-options']).toBe('nosniff');
+      expect(response.headers['x-frame-options']).toBe('DENY');
+      expect(response.headers['x-xss-protection']).toBe('1; mode=block');
+    });
+
+    it('should include security headers in PUT responses', async () => {
+      // First create a user
+      const createResponse = await request(app)
+        .post('/api/users')
+        .send({ name: 'Security Update', email: 'secupdate@test.com' });
+
+      const userId = createResponse.body.data.id;
+
+      const response = await request(app)
+        .put(`/api/users/${userId}`)
+        .send({ name: 'Updated', email: 'updated@test.com' })
+        .expect(200);
+
+      expect(response.headers['x-content-type-options']).toBe('nosniff');
+      expect(response.headers['content-security-policy']).toBe("default-src 'self'");
+    });
+
+    it('should include security headers in DELETE responses', async () => {
+      // First create a user
+      const createResponse = await request(app)
+        .post('/api/users')
+        .send({ name: 'Security Delete', email: 'secdelete@test.com' });
+
+      const userId = createResponse.body.data.id;
+
+      const response = await request(app)
+        .delete(`/api/users/${userId}`)
+        .expect(204);
+
+      expect(response.headers['x-content-type-options']).toBe('nosniff');
+      expect(response.headers['x-frame-options']).toBe('DENY');
+    });
+
+    it('should include security headers in error responses', async () => {
+      const response = await request(app)
+        .get('/api/users/invalid-id')
+        .expect(404);
+
+      expect(response.headers['x-content-type-options']).toBe('nosniff');
+      expect(response.headers['x-frame-options']).toBe('DENY');
+      expect(response.headers['x-xss-protection']).toBe('1; mode=block');
+    });
+
+    it('should include security headers in health check endpoint', async () => {
+      const response = await request(app)
+        .get('/health')
+        .expect(200);
+
+      expect(response.headers['x-content-type-options']).toBe('nosniff');
+      expect(response.headers['x-frame-options']).toBe('DENY');
+      expect(response.headers['strict-transport-security']).toBe('max-age=31536000; includeSubDomains');
+    });
+
+    it('should protect against clickjacking with X-Frame-Options', async () => {
+      const response = await request(app)
+        .get('/api/users')
+        .expect(200);
+
+      expect(response.headers['x-frame-options']).toBe('DENY');
+    });
+
+    it('should protect against XSS with X-XSS-Protection', async () => {
+      const response = await request(app)
+        .get('/api/users')
+        .expect(200);
+
+      expect(response.headers['x-xss-protection']).toBe('1; mode=block');
+    });
+
+    it('should prevent MIME-sniffing with X-Content-Type-Options', async () => {
+      const response = await request(app)
+        .get('/api/users')
+        .expect(200);
+
+      expect(response.headers['x-content-type-options']).toBe('nosniff');
     });
   });
 });
