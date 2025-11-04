@@ -17,6 +17,18 @@ class MockUserRepository implements UserRepository {
   async findById(id: string): Promise<User | null> {
     return this.users.find(u => u.id === id) || null;
   }
+
+  async create(name: string, email: string): Promise<User> {
+    throw new Error('Not implemented');
+  }
+
+  async update(id: string, name?: string, email?: string): Promise<User | null> {
+    throw new Error('Not implemented');
+  }
+
+  async delete(id: string): Promise<boolean> {
+    throw new Error('Not implemented');
+  }
 }
 
 describe('GetUsers Use Case', () => {
@@ -58,7 +70,10 @@ describe('GetUsers Use Case', () => {
     // Arrange
     const errorRepository: UserRepository = {
       findAll: jest.fn().mockRejectedValue(new Error('Database connection failed')),
-      findById: jest.fn()
+      findById: jest.fn(),
+      create: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn()
     };
     const useCase = new GetUsers(errorRepository);
 

@@ -3,6 +3,7 @@
 **Status**: Completed
 **Started**: 2025-11-04
 **Completed**: 2025-11-04
+**Commit**: 2a22d8b
 **Priority**: High
 
 ## Overview
@@ -152,6 +153,13 @@ src/
 - **GET** `/api/users` - Returns list of users
 - **GET** `/health` - Health check endpoint
 - **Server**: `http://localhost:3000`
+
+## Git Commit
+- **Commit Hash**: 2a22d8b
+- **Commit Message**: feat: implement REST API with Clean Architecture
+- **Date**: 2025-11-04 09:30:08
+- **Author**: Mandar Nilange
+- **Files Changed**: 21 files (+6220 lines)
 
 ## Related
 - Test Results: 28/28 passing, 100% coverage

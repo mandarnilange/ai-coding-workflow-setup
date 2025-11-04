@@ -7,7 +7,10 @@ describe('User Routes', () => {
 
   beforeEach(() => {
     mockController = {
-      getAll: jest.fn()
+      getAll: jest.fn(),
+      create: jest.fn(),
+      update: jest.fn(),
+      delete: jest.fn()
     } as any;
   });
 
@@ -86,13 +89,23 @@ describe('User Routes', () => {
       );
     });
 
-    it('should have exactly one route registered', () => {
+    it('should have four routes registered (GET, POST, PUT, DELETE)', () => {
       // Act
       const router = createUserRoutes(mockController);
 
       // Assert
       const routes = router.stack.filter((layer: any) => layer.route);
-      expect(routes).toHaveLength(1);
+      expect(routes).toHaveLength(4);
+
+      const routePaths = routes.map((r: any) => ({
+        method: Object.keys(r.route.methods)[0],
+        path: r.route.path
+      }));
+
+      expect(routePaths).toContainEqual({ method: 'get', path: '/users' });
+      expect(routePaths).toContainEqual({ method: 'post', path: '/users' });
+      expect(routePaths).toContainEqual({ method: 'put', path: '/users/:id' });
+      expect(routePaths).toContainEqual({ method: 'delete', path: '/users/:id' });
     });
   });
 });
