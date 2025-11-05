@@ -1,29 +1,30 @@
 # Project Overall Status
 
-**Last Updated**: 2025-11-04 17:35:00
-**Last Commit**: e00367b (refactor: extract hardcoded values to environment variables) + access logging feature
+**Last Updated**: 2025-11-05 18:45:00
+**Last Commit**: cbe87c3 (refactor: move test files to dedicated tests directory)
 
 ## Summary
 - Total Features: 7
-- Completed: 7 (100%)
-- In Progress: 1
+- Completed: 8 (100%)
+- In Progress: 0
 - Blocked: 0
 
 ## Active Work
 
 ### In Progress
-1. [Refactor: Move Tests to /tests Folder](refactor-move-tests-to-tests-folder.md) - **7%** 🔄 (Started 2025-11-04, 1/15 tasks)
+(None - all work completed)
 
 ### Recently Completed (Latest)
-1. [Feature: Access Logging Middleware](feature-access-logging.md) - **100%** ✅ (Completed 2025-11-04, 34/34 tasks)
+1. [Refactor: Move Tests to /tests Folder](refactor-move-tests-to-tests-folder.md) - **100%** ✅ (Completed 2025-11-05, 15/15 tasks)
+2. [Feature: Access Logging Middleware](feature-access-logging.md) - **100%** ✅ (Completed 2025-11-04, 34/34 tasks)
 
 ### Previously Completed
 1. [Refactoring: Environment Variables Configuration](refactor-environment-variables.md) - **100%** ✅ (Completed 2025-11-04, 22/22 tasks)
-1. [Feature: CORS and Security Headers](feature-cors-security-headers.md) - **100%** ✅ (Completed 2025-11-04, Commit: cdc0f8d)
-2. [Feature: E2E API Tests](feature-e2e-api-tests.md) - **100%** ✅ (Completed 2025-11-04, Commit: d5c9b14)
-3. [Feature: GET /api/users/:id Endpoint](feature-get-user-by-id.md) - **100%** ✅ (Completed 2025-11-04, Commit: d1a28fb)
-4. [Feature: REST API CRUD Operations](feature-rest-api-crud-operations.md) - **100%** ✅ (Completed 2025-11-04, Commit: 68578b9)
-5. [Feature: REST API with Clean Architecture](feature-rest-api-clean-architecture.md) - **100%** ✅ (Completed 2025-11-04, Commit: 2a22d8b)
+2. [Feature: CORS and Security Headers](feature-cors-security-headers.md) - **100%** ✅ (Completed 2025-11-04, Commit: cdc0f8d)
+3. [Feature: E2E API Tests](feature-e2e-api-tests.md) - **100%** ✅ (Completed 2025-11-04, Commit: d5c9b14)
+4. [Feature: GET /api/users/:id Endpoint](feature-get-user-by-id.md) - **100%** ✅ (Completed 2025-11-04, Commit: d1a28fb)
+5. [Feature: REST API CRUD Operations](feature-rest-api-crud-operations.md) - **100%** ✅ (Completed 2025-11-04, Commit: 68578b9)
+6. [Feature: REST API with Clean Architecture](feature-rest-api-clean-architecture.md) - **100%** ✅ (Completed 2025-11-04, Commit: 2a22d8b)
 
 ### Upcoming
 - None currently planned
@@ -33,11 +34,12 @@
 
 ## Statistics
 - Lines of Code: ~3800+ (production + tests)
-- Test Coverage: **100% statements, 100% branches, 100% functions, 100% lines** (254 tests, 19 test suites)
+- Test Coverage: **100% statements, 100% branches, 100% functions, 100% lines** (254 tests, 18 test suites)
 - Open Tasks: 0
-- Completed Tasks: 160 (104 + 22 refactoring + 34 access logging tasks)
-- Test Suites: 19/19 passing
+- Completed Tasks: 175 (104 + 22 refactoring + 34 access logging + 15 test refactoring tasks)
+- Test Suites: 18/18 passing
 - TypeScript: Strict mode, zero errors
+- Test Organization: Refactored to /tests directory (18 test files moved, 0 remaining in /src)
 
 ## Project Metrics
 
@@ -69,6 +71,13 @@
 - `GET /health` - Health check ✅
 
 ## Recent Activity
+- 2025-11-05 18:45:00: 🎉 **REFACTORING COMPLETED** - refactor-move-tests-to-tests-folder (15/15 tasks)
+- 2025-11-05 18:45:00: ✅ All 18 test files moved from /src to /tests directory
+- 2025-11-05 18:45:00: ✅ Directory structure mirrors /src organization (domain, application, infrastructure, presentation, di, e2e)
+- 2025-11-05 18:45:00: ✅ Updated import paths in all 18 test files (../../src/ pattern)
+- 2025-11-05 18:45:00: ✅ jest.config.js updated (roots: ['<rootDir>/tests'])
+- 2025-11-05 18:45:00: ✅ All 254 tests passing with 100% coverage maintained
+- 2025-11-05 18:45:00: ✅ Zero architecture violations, clean architecture validated
 - 2025-11-04 17:30:00: 🎉 **FEATURE COMPLETED** - feature-access-logging (34/34 tasks)
 - 2025-11-04 17:30:00: ✅ Implemented AccessLogEntry type and AccessLogger interface
 - 2025-11-04 17:30:00: ✅ Implemented ConsoleAccessLogger (14 tests) and FileAccessLogger (15 tests)
@@ -102,6 +111,13 @@
 - 2025-11-04 09:30:08: 🎉 **FEATURE COMPLETED** - feature-rest-api-clean-architecture (Commit: 2a22d8b)
 
 ## Git History
+- **cbe87c3** (2025-11-05 18:45:00): refactor: move test files to dedicated tests directory
+  - 18 files moved: /src → /tests with mirrored directory structure
+  - Updated import paths in all test files (../../src/ pattern)
+  - jest.config.js updated (roots: ['<rootDir>/tests'])
+  - All 254 tests passing, 100% coverage maintained
+  - Zero architecture violations
+
 - **cdc0f8d** (2025-11-04 14:15:00): feat: add CORS and security headers middleware
   - 7 files changed, 420 insertions
   - Created CorsMiddleware, SecurityHeadersMiddleware, MiddlewareConfig
