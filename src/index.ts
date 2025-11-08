@@ -55,7 +55,8 @@ app.get("/health", (req, res) => {
   }
 
   const serverIp = req.socket.localAddress || "unknown";
-  res.status(200).json({ status: "ok", server: serverIp });
+  const timestamp = new Date().toISOString();
+  res.status(200).json({ status: "ok", server: serverIp, timestamp });
 });
 
 // Start server

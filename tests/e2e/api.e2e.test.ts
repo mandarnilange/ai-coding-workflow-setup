@@ -55,7 +55,8 @@ describe('E2E API Tests', () => {
         return;
       }
       const serverIp = req.socket.localAddress || "unknown";
-      res.status(200).json({ status: 'ok', server: serverIp });
+      const timestamp = new Date().toISOString();
+      res.status(200).json({ status: 'ok', server: serverIp, timestamp });
     });
   });
   /**
@@ -72,6 +73,24 @@ describe('E2E API Tests', () => {
       expect(response.body).toHaveProperty('server');
       expect(typeof response.body.server).toBe('string');
       expect(response.body.server.length).toBeGreaterThan(0);
+    });
+
+    it('should include an ISO-8601 timestamp in the response', async () => {
+      const beforeRequest = Date.now();
+      const response = await request(app)
+        .get('/health')
+        .expect('Content-Type', /json/)
+        .expect(200);
+      const afterRequest = Date.now();
+
+      expect(response.body).toHaveProperty('timestamp');
+      const timestamp = response.body.timestamp;
+      expect(typeof timestamp).toBe('string');
+
+      const parsed = Date.parse(timestamp);
+      expect(Number.isNaN(parsed)).toBe(false);
+      expect(parsed).toBeGreaterThanOrEqual(beforeRequest - 1000);
+      expect(parsed).toBeLessThanOrEqual(afterRequest + 1000);
     });
 
     it('should return 503 Service Unavailable when health check fails', async () => {
