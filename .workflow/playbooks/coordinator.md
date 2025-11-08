@@ -6,6 +6,29 @@
 
 ---
 
+## IMPORTANT: Read Reporting Guidelines FIRST
+
+**BEFORE executing this playbook**, read: `.workflow/playbooks/reporting-guidelines.md`
+
+You MUST follow the reporting guidelines to ensure user visibility throughout the workflow.
+
+---
+
+## Step 0: Announce Workflow Start
+
+**Report to user**:
+```
+🎯 Workflow Coordinator
+
+Analyzing request: "{user's original request}"
+
+Reading: .workflow/playbooks/coordinator.md
+
+Detecting intent and routing to appropriate workflow...
+```
+
+---
+
 ## Step 1: Detect Intent
 
 Analyze the user's request and classify it:
@@ -62,6 +85,15 @@ Based on detected intent, read and execute the appropriate playbook:
 | FEATURE | `.workflow/playbooks/feature.md` |
 | BUGFIX | `.workflow/playbooks/bugfix.md` |
 | REFACTOR | `.workflow/playbooks/feature.md` (reuse) |
+
+**Report to user**:
+```
+✅ Intent Detected: {INTENT}
+
+Routing to: .workflow/playbooks/{playbook-name}.md
+
+Now executing {playbook name} workflow...
+```
 
 ---
 

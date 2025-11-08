@@ -6,6 +6,36 @@
 
 ---
 
+## IMPORTANT: Read Reporting Guidelines FIRST
+
+**BEFORE executing this playbook**, read: `.workflow/playbooks/reporting-guidelines.md`
+
+You MUST announce each step and report progress to keep the user informed.
+
+---
+
+## Step 0: Announce Workflow Start
+
+**Report to user**:
+```
+🎯 Feature Workflow
+
+Feature: {brief description from user request}
+
+Executing: .workflow/playbooks/feature.md
+
+This workflow will:
+1. Initialize task tracking (.spec/ file)
+2. Plan implementation with TDD
+3. Implement feature (test-first)
+4. Validate (tests, architecture, linting)
+5. Commit changes
+
+Let's begin...
+```
+
+---
+
 ## Prerequisites Check
 
 - [ ] User has clearly described the feature
@@ -51,18 +81,29 @@ Fill in:
 
 ### 1.4 Confirm to User
 
+**Report to user**:
 ```
-✅ Task Tracking Initialized
+✅ Step 1 Complete: Task Tracking Initialized
 
-Created: .spec/feature-{slug}.md
-Updated: .spec/overall-status.md
+Created:
+- .spec/feature-{slug}.md ({total} tasks, 0% complete)
 
-Ready to begin implementation.
+Updated:
+- .spec/overall-status.md
+
+Next: Step 2 - Exploration & Planning
 ```
 
 ---
 
 ## Step 2: Exploration & Planning
+
+**Report to user**:
+```
+## Step 2: Exploration & Planning
+
+Understanding existing codebase and planning implementation approach...
+```
 
 ### 2.1 Explore Existing Code (if needed)
 
@@ -145,7 +186,35 @@ Update `.spec/feature-{slug}.md` with task breakdown:
 
 ---
 
+**Report to user after planning**:
+```
+✅ Step 2 Complete: Planning
+
+Implementation plan:
+- Domain: {what's needed}
+- Application: {what's needed}
+- Infrastructure: {what's needed}
+- Presentation: {what's needed}
+
+Total tasks: {count}
+
+Next: Step 3 - TDD Implementation
+```
+
+---
+
 ## Step 3: TDD Implementation (MANDATORY)
+
+**Report to user**:
+```
+## Step 3: TDD Implementation
+
+Following Test-Driven Development (Red-Green-Refactor cycle)
+
+Reading: .workflow/playbooks/tdd.md
+
+I'll report each TDD cycle: 🔴 RED → 🟢 GREEN → 🔵 REFACTOR
+```
 
 **CRITICAL**: Read and follow `.workflow/playbooks/tdd.md` for EVERY implementation task.
 
@@ -182,7 +251,24 @@ After completing each task:
    - Mark task complete: `- [x]`
    - Update completion percentage
    - Add notes if needed
-2. Report progress to user periodically (every 3-5 tasks)
+
+2. **Report progress to user** (after EVERY task or every 3-5 tasks):
+
+**Progress Update Template**:
+```
+📊 Progress Update
+
+Feature: {name}
+Completed: {X}/{total} tasks ({percentage}%)
+Current layer: {Domain|Application|Infrastructure|Presentation}
+
+Recent completions:
+✅ {task 1}
+✅ {task 2}
+🔄 {current task}
+
+Tests: {passing}/{total} passing ({coverage}%)
+```
 
 Example progress update:
 ```
@@ -196,7 +282,32 @@ Tests: {passing}/{total} passing
 
 ---
 
+**Report before validation**:
+```
+✅ Step 3 Complete: TDD Implementation
+
+All tasks complete: {total}/{total} (100%)
+Tests: {passing}/{passing} passing
+Coverage: {coverage}%
+
+Next: Step 4 - Validation (Running 3 validators)
+```
+
+---
+
 ## Step 4: Validation (MANDATORY)
+
+**Report to user**:
+```
+## Step 4: Validation
+
+Running 3 validators in parallel:
+1. 🧪 Test Suite (coverage check)
+2. 🏛️ Architecture Validator
+3. 🔍 Static Analysis / Linting
+
+Please wait...
+```
 
 All THREE validators must pass before proceeding.
 
@@ -248,16 +359,20 @@ npm run lint
 
 ### 4.4 Confirm Validation
 
+**Report to user**:
 ```
-✅ All Validations Passed
+✅ Step 4 Complete: Validation
 
-Results:
+Validation Results:
 ✅ Tests: {passing}/{total} ({coverage}%)
 ✅ Architecture: Zero violations
 ✅ Linting: No issues
 
+All validators PASSED ✅
+
 Feature implementation complete!
-Ready to commit.
+
+Next: Step 5 - Finalization & Commit
 ```
 
 ---

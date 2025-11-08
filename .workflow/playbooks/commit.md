@@ -6,6 +6,33 @@
 
 ---
 
+## IMPORTANT: Read Reporting Guidelines FIRST
+
+**BEFORE executing this playbook**, read: `.workflow/playbooks/reporting-guidelines.md`
+
+You MUST announce each validation step and show results clearly to the user.
+
+---
+
+## Step 0: Announce Workflow Start
+
+**Report to user**:
+```
+🎯 Commit Workflow
+
+Executing: .workflow/playbooks/commit.md
+
+This workflow will:
+1. Update task tracking (.spec/ files)
+2. Run 3 validators in parallel (tests, linting, architecture)
+3. Create git commit
+4. Report commit summary
+
+Let's begin...
+```
+
+---
+
 ## Prerequisites Check
 
 Before starting, verify:
@@ -19,6 +46,13 @@ If any prerequisite fails, STOP and inform user.
 ---
 
 ## Step 1: Update Task Tracking (MANDATORY)
+
+**Report to user**:
+```
+## Step 1: Update Task Tracking
+
+Syncing .spec/ files with completed work...
+```
 
 ### 1.1 Read Git History
 
@@ -76,21 +110,34 @@ Review what was updated:
 git diff .spec/
 ```
 
-Confirm to user:
+**Report to user**:
 ```
-✅ Task Tracking Updated
+✅ Step 1 Complete: Task Tracking Updated
 
 Updated files:
-- .spec/feature-xyz.md (23/25 tasks, 92%)
+- .spec/feature-xyz.md ({completed}/{total} tasks, {percentage}%)
 - .spec/overall-status.md
 
 Changes staged for commit.
-Ready to proceed to validation.
+
+Next: Step 2 - Run Validators (3 validators in parallel)
 ```
 
 ---
 
 ## Step 2: Run Validators (MANDATORY)
+
+**Report to user**:
+```
+## Step 2: Running Validators
+
+Executing 3 validators in parallel:
+1. 🧪 Test Suite (npm test -- --coverage)
+2. 🔍 Static Analysis (npm run lint)
+3. 🏛️ Architecture Validation (.workflow/playbooks/architecture-check.md)
+
+Please wait...
+```
 
 All THREE validators must run in parallel and ALL must pass.
 
@@ -124,33 +171,39 @@ Wait for all three to complete. Collect:
 
 **If ANY validator fails:**
 
+**Report to user**:
 ```
-❌ Pre-Commit Validation Failed
+❌ Validation Failed
 
 Results:
-{Show each validator result}
+{List each validator with its status}
+
+Example:
+✅ Tests: {passing}/{total} ({coverage}%)
+❌ Linting: {count} errors found
+✅ Architecture: Zero violations
 
 Cannot commit until all validators pass.
 
-Please:
-1. Fix the failing validator(s)
-2. Re-run this playbook from Step 2
-3. Do NOT proceed to Step 3 until all pass
+Fixing issues before proceeding...
 ```
 
-STOP here. Do NOT proceed to Step 3.
+STOP here. Fix issues, then re-run Step 2. Do NOT proceed to Step 3.
 
 **If ALL validators pass:**
 
+**Report to user**:
 ```
-✅ All Validators Passed
+✅ Step 2 Complete: All Validators Passed
 
-Results:
-✅ Tests: {passing}/{total} ({coverage}%)
+Validation Results:
+✅ Tests: {passing}/{total} ({coverage}% coverage)
 ✅ Linting: No issues
-✅ Architecture: No violations
+✅ Architecture: Zero violations
 
-Proceeding to commit...
+All validators PASSED ✅
+
+Next: Step 3 - Create Git Commit
 ```
 
 Continue to Step 3.
@@ -158,6 +211,13 @@ Continue to Step 3.
 ---
 
 ## Step 3: Create Git Commit (MANDATORY)
+
+**Report to user**:
+```
+## Step 3: Creating Git Commit
+
+Determining commit type and creating commit message...
+```
 
 ### 3.1 Stage .spec/ Files
 
@@ -247,6 +307,21 @@ git show HEAD --stat
 ```
 
 Confirm commit was created successfully.
+
+**Report to user**:
+```
+✅ Step 3 Complete: Commit Created
+
+Commit: {hash}
+Type: {feat|fix|refactor|test|docs|chore}
+Message: {commit subject line}
+
+Files changed: {count}
+Insertions: +{lines} lines
+Deletions: -{lines} lines
+
+Next: Step 4 - Post-Commit Updates (optional)
+```
 
 ---
 

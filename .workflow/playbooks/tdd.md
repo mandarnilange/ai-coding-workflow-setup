@@ -6,6 +6,14 @@
 
 ---
 
+## IMPORTANT: Read Reporting Guidelines FIRST
+
+**BEFORE executing this playbook**, read: `.workflow/playbooks/reporting-guidelines.md`
+
+You MUST announce RED/GREEN/REFACTOR phases clearly to the user.
+
+---
+
 ## Iron Law of TDD
 
 ```
@@ -29,6 +37,17 @@
 ---
 
 ## Step 1: Write Failing Test (RED)
+
+**Report to user BEFORE starting**:
+```
+🔴 RED: Writing Failing Test
+
+Test: "{test name}"
+File: {test file path}
+What it tests: {brief description}
+
+Writing test now...
+```
 
 ### 1.1 Understand Requirement
 
@@ -107,21 +126,36 @@ npm test
 - Correct test logic
 - Re-run until fails for RIGHT reason
 
-**Confirm to user**:
+**Report to user**:
 ```
-🔴 RED: Test Failing (Expected)
+🔴 Test FAILED (Expected) ✅
 
 Test: "{test name}"
-File: {test file path}
-Reason: {why it's failing}
+File: {test file path}:{line number}
 
-This is correct - the feature doesn't exist yet.
-Proceeding to implementation...
+Error Message:
+{show actual error}
+
+Reason: {why it failed}
+
+✅ This is correct - the feature doesn't exist yet.
+
+Next: 🟢 GREEN - Write minimal implementation to make test pass
 ```
 
 ---
 
 ## Step 2: Write Minimal Implementation (GREEN)
+
+**Report to user BEFORE starting**:
+```
+🟢 GREEN: Writing Implementation
+
+File: {implementation file path}
+What I'm adding: {brief description}
+
+Writing minimal code to pass the test...
+```
 
 ### 2.1 Write JUST ENOUGH Code
 
@@ -184,15 +218,17 @@ npm test
 3. Adjust implementation to satisfy both new and old tests
 4. Re-run until all green
 
-**Confirm to user**:
+**Report to user**:
 ```
-🟢 GREEN: Test Passing
+🟢 All Tests PASSING ✅
 
-Test: "{test name}"
-Status: ✅ PASSING
+New test: ✅ PASSING
+All existing tests: ✅ PASSING ({count}/{count})
+Coverage: {percentage}%
 
-All {total} tests passing.
-Implementation complete.
+Implementation complete for this test.
+
+Next: 🔵 REFACTOR (optional) or move to next task
 ```
 
 ---
@@ -200,6 +236,17 @@ Implementation complete.
 ## Step 3: Refactor (OPTIONAL)
 
 **Only if needed**, improve code quality while keeping tests green.
+
+**Report to user if refactoring**:
+```
+🔵 REFACTOR: Improving Code Quality
+
+Improvements planned:
+- {improvement 1}
+- {improvement 2}
+
+Refactoring now (keeping tests green)...
+```
 
 ### 3.1 Identify Improvements
 
@@ -263,11 +310,15 @@ After each refactoring change:
 npm test
 ```
 
+**Report to user**:
 ```
-🟢 GREEN: Tests Still Passing After Refactor
+🟢 Tests Still GREEN After Refactor ✅
 
 All {total} tests passing.
-Refactoring successful.
+Coverage: {percentage}%
+
+Refactoring successful!
+Code quality improved without breaking anything.
 ```
 
 **If tests fail during refactoring**:

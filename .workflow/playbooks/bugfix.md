@@ -6,6 +6,37 @@
 
 ---
 
+## IMPORTANT: Read Reporting Guidelines FIRST
+
+**BEFORE executing this playbook**, read: `.workflow/playbooks/reporting-guidelines.md`
+
+You MUST announce each step and report progress to keep the user informed.
+
+---
+
+## Step 0: Announce Workflow Start
+
+**Report to user**:
+```
+🎯 Bugfix Workflow
+
+Bug: {brief description from user request}
+
+Executing: .workflow/playbooks/bugfix.md
+
+This workflow will:
+1. Initialize bug tracking (.spec/ file)
+2. Investigate and identify root cause
+3. Write failing test to reproduce bug (TDD)
+4. Fix bug with minimal changes
+5. Validate (tests, architecture, linting)
+6. Commit changes
+
+Let's begin...
+```
+
+---
+
 ## Prerequisites Check
 
 - [ ] User has described the bug clearly
@@ -52,18 +83,29 @@ Fill in:
 
 ### 1.4 Confirm to User
 
+**Report to user**:
 ```
-✅ Bug Tracking Initialized
+✅ Step 1 Complete: Bug Tracking Initialized
 
-Created: .spec/fix-{slug}.md
-Updated: .spec/overall-status.md
+Created:
+- .spec/fix-{slug}.md ({total} tasks, 0% complete)
 
-Ready to investigate and fix.
+Updated:
+- .spec/overall-status.md
+
+Next: Step 2 - Investigation & Root Cause Analysis
 ```
 
 ---
 
 ## Step 2: Investigation & Root Cause Analysis
+
+**Report to user**:
+```
+## Step 2: Investigation & Root Cause Analysis
+
+Locating affected code and identifying root cause...
+```
 
 ### 2.1 Locate Affected Code
 
@@ -131,9 +173,30 @@ Document findings in `.spec/fix-{slug}.md`:
 ### Total Tasks: {count}
 ```
 
+**Report to user after investigation**:
+```
+✅ Step 2 Complete: Root Cause Identified
+
+Root Cause:
+- File: {file path}:{line number}
+- Issue: {what's causing the bug}
+- Reason: {why it happens}
+
+Next: Step 3 - Write Failing Test (TDD)
+```
+
 ---
 
 ## Step 3: Write Failing Test (TDD - MANDATORY)
+
+**Report to user**:
+```
+## Step 3: Write Failing Test (TDD)
+
+Following Test-Driven Development to reproduce bug before fixing...
+
+Reading: .workflow/playbooks/tdd.md
+```
 
 **CRITICAL**: Write test BEFORE fixing the bug.
 
@@ -170,15 +233,21 @@ npm test
 - [ ] Test fails because bug exists (not syntax error)
 - [ ] Failure message matches expected bug behavior
 
-**Confirm to user**:
+**Report to user**:
 ```
 🔴 RED: Test Reproduces Bug
 
-Test: {test name}
-Status: FAILING (as expected)
+Test: "{test name}"
+File: {test file path}:{line number}
+
+Status: FAILING (as expected) ✅
+Error: {actual error message}
+
 Reason: {bug behavior}
 
-This confirms the bug exists. Proceeding to fix...
+✅ This confirms the bug exists.
+
+Next: Step 4 - Fix the Bug
 ```
 
 ### 3.3 Update .spec/ File
@@ -189,9 +258,29 @@ Mark test creation tasks complete:
 - [x] Verify test fails for correct reason
 ```
 
+**Report to user after marking tasks complete**:
+```
+✅ Step 3 Complete: Failing Test Created
+
+Test created: {test file path}
+Test status: FAILING (reproduces bug) ✅
+
+Next: Step 4 - Fix the Bug
+```
+
 ---
 
 ## Step 4: Fix the Bug (MINIMAL CHANGE)
+
+**Report to user**:
+```
+## Step 4: Fix the Bug
+
+File: {implementation file path}
+What I'm fixing: {brief description}
+
+Writing minimal code change to fix the bug...
+```
 
 ### 4.1 Implement Fix
 
@@ -220,15 +309,21 @@ npm test
 - Re-run tests
 - Repeat until all green
 
-**Confirm to user**:
+**Report to user**:
 ```
 🟢 GREEN: Bug Fixed
 
-Test: {test name}
+Test: "{test name}"
 Status: PASSING ✅
 
-All {total} tests passing.
+Results:
+- Bug reproduction test: ✅ PASSING
+- All existing tests: ✅ PASSING ({count}/{count})
+- Coverage: {percentage}%
+
 Bug is fixed!
+
+Next: Step 5 - Validation
 ```
 
 ### 4.3 Update .spec/ File
@@ -240,9 +335,31 @@ Mark fix tasks complete:
 - [x] Verify no regressions
 ```
 
+**Report to user after marking tasks complete**:
+```
+✅ Step 4 Complete: Bug Fixed
+
+Fix applied to: {file path}
+All tests passing: ✅
+
+Next: Step 5 - Validation (Running 3 validators)
+```
+
 ---
 
 ## Step 5: Validation (MANDATORY)
+
+**Report to user**:
+```
+## Step 5: Validation
+
+Running 3 validators in parallel:
+1. 🧪 Test Suite (coverage check)
+2. 🏛️ Architecture Validator
+3. 🔍 Static Analysis / Linting
+
+Please wait...
+```
 
 All THREE validators must pass.
 
@@ -283,16 +400,20 @@ If bug was in user-facing functionality:
 
 ### 5.5 Confirm Validation
 
+**Report to user**:
 ```
-✅ All Validations Passed
+✅ Step 5 Complete: Validation
 
-Results:
-✅ Tests: {passing}/{total} ({coverage}%)
+Validation Results:
+✅ Tests: {passing}/{total} ({coverage}% coverage)
 ✅ Architecture: Zero violations
 ✅ Linting: No issues
 
+All validators PASSED ✅
+
 Bug fix validated!
-Ready to commit.
+
+Next: Step 6 - Finalization & Commit
 ```
 
 ---

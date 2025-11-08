@@ -25,6 +25,53 @@ The coordinator will:
 
 ---
 
+## CRITICAL: User Visibility Requirements
+
+**MANDATORY for ALL AI assistants**:
+
+Before executing ANY playbook, read: **`.workflow/playbooks/reporting-guidelines.md`**
+
+### Why This Matters
+
+Users MUST see what you're doing in real-time. Silent execution is unacceptable.
+
+**You MUST announce**:
+- 🎯 Which workflow/playbook you're executing
+- 🔢 Which step you're on (Step 1, Step 2, etc.)
+- 🔴 TDD phases (RED → GREEN → REFACTOR)
+- ✅ Validation results (tests, linting, architecture)
+- 📊 Progress updates throughout execution
+
+**Example of GOOD reporting**:
+```
+🎯 Feature Workflow
+
+Executing: .workflow/playbooks/feature.md
+
+## Step 1: Initialize Task Tracking
+Creating .spec/feature-xyz.md...
+✅ Task tracking initialized
+
+## Step 2: TDD Implementation
+🔴 RED: Writing failing test...
+🟢 GREEN: Implementing feature...
+✅ All tests passing
+
+## Step 3: Validation
+Running 3 validators in parallel...
+✅ All validators passed
+```
+
+**Example of BAD reporting** (silent execution):
+```
+[AI silently creates files, writes code, runs tests]
+AI: "Done. Commit abc1234"
+```
+
+**Enforcement**: Every playbook references reporting-guidelines.md and includes "Report to user" blocks at each step.
+
+---
+
 ## Quick Reference
 
 | User Request | Playbook to Read |

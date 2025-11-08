@@ -6,6 +6,33 @@
 
 ---
 
+## IMPORTANT: Read Reporting Guidelines FIRST
+
+**BEFORE executing this playbook**, read: `.workflow/playbooks/reporting-guidelines.md`
+
+You MUST announce validation progress layer-by-layer to keep the user informed.
+
+---
+
+## Step 0: Announce Validation Start
+
+**Report to user**:
+```
+🏛️ Architecture Validation
+
+Executing: .workflow/playbooks/architecture-check.md
+
+Validating Clean Architecture compliance:
+- Domain layer (no dependencies)
+- Application layer (domain only)
+- Infrastructure layer (app + domain)
+- Presentation layer (app + domain, NOT infra)
+
+Let's begin...
+```
+
+---
+
 ## Clean Architecture Principles
 
 ### The Dependency Rule
@@ -48,6 +75,13 @@ From `.workflow/config.yml`:
 
 ## Step 1: Read Project Structure
 
+**Report to user**:
+```
+## Step 1: Reading Project Structure
+
+Identifying layer directories and source files...
+```
+
 ### 1.1 Identify Layer Directories
 
 ```bash
@@ -72,9 +106,30 @@ find src/ -name "*.ts" -type f
 
 Note all files in each layer.
 
+**Report to user after reading structure**:
+```
+✅ Step 1 Complete: Project Structure Identified
+
+Layers found:
+- Domain: {count} files
+- Application: {count} files
+- Infrastructure: {count} files
+- Presentation: {count} files
+- DI: {count} files
+
+Next: Step 2 - Check Domain Layer
+```
+
 ---
 
 ## Step 2: Check Domain Layer (No Dependencies)
+
+**Report to user**:
+```
+## Step 2: Checking Domain Layer
+
+Validating: Domain has no dependencies on other layers...
+```
 
 ### 2.1 Find All Domain Files
 
@@ -124,9 +179,9 @@ import express from 'express' // External dependency
 
 ### 2.3 Report Domain Violations
 
-If violations found:
+**If violations found**:
 ```
-❌ Domain Layer Violations
+❌ Domain Layer: {count} Violations
 
 File: src/domain/User.ts
 Line 3: import { SomeUseCase } from '../application/SomeUseCase'
@@ -138,9 +193,26 @@ Action required:
 - Use dependency injection instead
 ```
 
+**If no violations**:
+```
+✅ Domain Layer: Clean
+
+All {count} domain files validated.
+No dependencies on other layers. ✅
+
+Next: Step 3 - Check Application Layer
+```
+
 ---
 
 ## Step 3: Check Application Layer (Domain Only)
+
+**Report to user**:
+```
+## Step 3: Checking Application Layer
+
+Validating: Application depends only on Domain...
+```
 
 ### 3.1 Find All Application Files
 
@@ -187,9 +259,9 @@ import { Request, Response } from 'express'
 
 ### 3.3 Report Application Violations
 
-If violations found:
+**If violations found**:
 ```
-❌ Application Layer Violations
+❌ Application Layer: {count} Violations
 
 File: src/application/GetUsers.ts
 Line 5: import { InMemoryUserRepository } from '../infrastructure/...'
@@ -200,9 +272,26 @@ Action required:
 - Inject concrete implementation via DI
 ```
 
+**If no violations**:
+```
+✅ Application Layer: Clean
+
+All {count} application files validated.
+Only depends on Domain. ✅
+
+Next: Step 4 - Check Infrastructure Layer
+```
+
 ---
 
 ## Step 4: Check Infrastructure Layer (Application + Domain)
+
+**Report to user**:
+```
+## Step 4: Checking Infrastructure Layer
+
+Validating: Infrastructure depends only on Application + Domain...
+```
 
 ### 4.1 Find All Infrastructure Files
 
@@ -245,9 +334,26 @@ export class InMemoryUserRepository implements UserRepository {
 import { UserController } from '../presentation/UserController'
 ```
 
+**If no violations**:
+```
+✅ Infrastructure Layer: Clean
+
+All {count} infrastructure files validated.
+Only depends on Application + Domain. ✅
+
+Next: Step 5 - Check Presentation Layer
+```
+
 ---
 
 ## Step 5: Check Presentation Layer (Application + Domain)
+
+**Report to user**:
+```
+## Step 5: Checking Presentation Layer
+
+Validating: Presentation depends only on Application + Domain (NOT Infrastructure)...
+```
 
 ### 5.1 Find All Presentation Files
 
@@ -293,9 +399,41 @@ import { InMemoryUserRepository } from '../infrastructure/InMemoryUserRepository
 
 **This is the most common violation** - Presentation should NEVER import from Infrastructure directly.
 
+**If violations found**:
+```
+❌ Presentation Layer: {count} Violations
+
+File: src/presentation/UserController.ts
+Line 2: import { InMemoryUserRepository } from '../infrastructure/...'
+Reason: Presentation cannot depend on Infrastructure layer (most common violation!)
+
+Action required:
+- Remove Infrastructure imports
+- Use Use Cases (Application layer) instead
+- Inject dependencies via DI layer
+```
+
+**If no violations**:
+```
+✅ Presentation Layer: Clean
+
+All {count} presentation files validated.
+Only depends on Application + Domain. ✅
+No Infrastructure dependencies found. ✅
+
+Next: Step 6 - Generate Validation Report
+```
+
 ---
 
 ## Step 6: Generate Validation Report
+
+**Report to user**:
+```
+## Step 6: Generating Validation Report
+
+Summarizing findings across all layers...
+```
 
 ### 6.1 Summarize Findings
 
@@ -335,32 +473,39 @@ Fix: {how to fix}
 
 ### If Zero Violations:
 
+**Report to user**:
 ```
 ✅ Architecture Validation PASSED
 
 Clean Architecture Compliance: 100%
 
-All layers respect dependency rules:
-✅ Domain: No dependencies
-✅ Application: Domain only
-✅ Infrastructure: Application + Domain
-✅ Presentation: Application + Domain
+Layer Results:
+✅ Domain ({file_count} files): No dependencies
+✅ Application ({file_count} files): Domain only
+✅ Infrastructure ({file_count} files): Application + Domain
+✅ Presentation ({file_count} files): Application + Domain
 
-No violations found.
+Total Violations: 0
+
+All layers respect dependency rules. ✅
 ```
 
 **Exit code: 0**
 
 ### If Any Violations:
 
+**Report to user**:
 ```
 ❌ Architecture Validation FAILED
 
 Total Violations: {count}
 
-Please fix violations before committing.
+Layer Results:
+{Show each layer with violation count}
 
-See detailed report above for specific issues.
+Cannot proceed - fix violations before committing.
+
+See detailed violation reports above for specific issues and fixes.
 ```
 
 **Exit code: 1**
