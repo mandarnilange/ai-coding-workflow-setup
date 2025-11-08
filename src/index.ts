@@ -48,6 +48,12 @@ app.use("/api", createUserRoutes(container.userController));
 
 // Health check
 app.get("/health", (req, res) => {
+  // NOTE: The `fail` query parameter is for testing purposes only.
+  if (req.query.fail === 'true') {
+    res.status(503).json({ status: 'error', message: 'Service is unhealthy' });
+    return;
+  }
+
   const serverIp = req.socket.localAddress || "unknown";
   res.status(200).json({ status: "ok", server: serverIp });
 });

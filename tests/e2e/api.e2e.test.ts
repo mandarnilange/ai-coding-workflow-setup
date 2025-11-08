@@ -50,11 +50,14 @@ describe('E2E API Tests', () => {
 
     // Health check endpoint
     app.get('/health', (req, res) => {
+      if (req.query.fail === 'true') {
+        res.status(503).json({ status: 'error', message: 'Service is unhealthy' });
+        return;
+      }
       const serverIp = req.socket.localAddress || "unknown";
       res.status(200).json({ status: 'ok', server: serverIp });
     });
   });
-
   /**
    * Health Check Endpoint Tests
    */
@@ -69,6 +72,16 @@ describe('E2E API Tests', () => {
       expect(response.body).toHaveProperty('server');
       expect(typeof response.body.server).toBe('string');
       expect(response.body.server.length).toBeGreaterThan(0);
+    });
+
+    it('should return 503 Service Unavailable when health check fails', async () => {
+      const response = await request(app)
+        .get('/health?fail=true')
+        .expect('Content-Type', /json/)
+        .expect(503);
+
+      expect(response.body).toHaveProperty('status', 'error');
+      expect(response.body).toHaveProperty('message', 'Service is unhealthy');
     });
   });
 
