@@ -103,6 +103,25 @@ Next: Step 2 - Exploration & Planning
 
 ---
 
+## Sub-Step Reporting
+
+When a step in a playbook is divided into sub-steps (e.g., Step 2.1, 2.2, 2.3), you MUST report on the start and completion of each individual sub-step. The reporting format should be similar to the main step announcement.
+
+**Example**:
+```
+## Step 2: Investigation & Root Cause Analysis
+
+### Starting Step 2.1: Locate Affected Code
+...
+✅ Completed Step 2.1.
+
+### Starting Step 2.2: Reproduce Bug
+...
+✅ Completed Step 2.2.
+```
+
+---
+
 ## TDD Cycle Reporting
 
 ### Red Phase
