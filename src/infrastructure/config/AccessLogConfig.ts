@@ -8,6 +8,8 @@ export interface AccessLogConfigType {
   includeBody: boolean;
 }
 
+const DEFAULT_LOG_PATH = "./logs/access.log";
+
 /**
  * Access log configuration parser
  * Reads and validates environment variables for access logging
@@ -80,7 +82,7 @@ export class AccessLogConfig {
    */
   private static parseFilePath(value: string | undefined): string {
     if (!value || value.trim() === "") {
-      return "./logs/access.log";
+      return DEFAULT_LOG_PATH;
     }
 
     return value.trim();

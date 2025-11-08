@@ -15,6 +15,7 @@ const DEFAULT_ALLOWED_HEADERS = [
   "Authorization",
   "X-Requested-With",
 ];
+const ONE_DAY_IN_SECONDS = 86400;
 
 export function createCorsMiddleware(config?: CorsConfig) {
   const {
@@ -23,7 +24,7 @@ export function createCorsMiddleware(config?: CorsConfig) {
     methods = DEFAULT_METHODS,
     allowedHeaders = DEFAULT_ALLOWED_HEADERS,
     exposedHeaders = [],
-    maxAge = 86400,
+    maxAge = ONE_DAY_IN_SECONDS,
   } = config || {};
 
   return (req: Request, res: Response, next: NextFunction): void => {
