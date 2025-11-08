@@ -48,7 +48,8 @@ app.use("/api", createUserRoutes(container.userController));
 
 // Health check
 app.get("/health", (req, res) => {
-  res.status(200).json({ status: "ok" });
+  const serverIp = req.socket.localAddress || "unknown";
+  res.status(200).json({ status: "ok", server: serverIp });
 });
 
 // Start server

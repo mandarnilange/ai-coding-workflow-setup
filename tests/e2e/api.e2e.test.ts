@@ -50,7 +50,8 @@ describe('E2E API Tests', () => {
 
     // Health check endpoint
     app.get('/health', (req, res) => {
-      res.status(200).json({ status: 'ok' });
+      const serverIp = req.socket.localAddress || "unknown";
+      res.status(200).json({ status: 'ok', server: serverIp });
     });
   });
 
@@ -58,13 +59,16 @@ describe('E2E API Tests', () => {
    * Health Check Endpoint Tests
    */
   describe('GET /health', () => {
-    it('should return 200 OK with status', async () => {
+    it('should return 200 OK with status and server IP', async () => {
       const response = await request(app)
         .get('/health')
         .expect('Content-Type', /json/)
         .expect(200);
 
-      expect(response.body).toEqual({ status: 'ok' });
+      expect(response.body).toHaveProperty('status', 'ok');
+      expect(response.body).toHaveProperty('server');
+      expect(typeof response.body.server).toBe('string');
+      expect(response.body.server.length).toBeGreaterThan(0);
     });
   });
 
