@@ -1,29 +1,39 @@
 import { Request, Response, NextFunction } from "express";
 import { AccessLogger, AccessLogEntry } from "../logging/types";
 
+interface AccessLogMiddlewareOptions {
+  includeBody?: boolean;
+}
+
 /**
  * Creates access log middleware
  * @param logger The access logger implementation to use
  * @returns Express middleware function
  */
-export function createAccessLogMiddleware(logger: AccessLogger) {
+export function createAccessLogMiddleware(
+  logger: AccessLogger,
+  options: AccessLogMiddlewareOptions = {}
+) {
+  const includeBody = options.includeBody ?? true;
   return (req: Request, res: Response, next: NextFunction): void => {
     const startTime = Date.now();
     let responseBody: any = null;
 
-    // Capture response body by intercepting res.json()
-    const originalJson = res.json.bind(res);
-    res.json = function (body: any): Response {
-      responseBody = body;
-      return originalJson(body);
-    };
+    if (includeBody) {
+      // Capture response body by intercepting res.json()
+      const originalJson = res.json.bind(res);
+      res.json = function (body: any): Response {
+        responseBody = body;
+        return originalJson(body);
+      };
 
-    // Capture response body by intercepting res.send()
-    const originalSend = res.send.bind(res);
-    res.send = function (body: any): Response {
-      responseBody = body;
-      return originalSend(body);
-    };
+      // Capture response body by intercepting res.send()
+      const originalSend = res.send.bind(res);
+      res.send = function (body: any): Response {
+        responseBody = body;
+        return originalSend(body);
+      };
+    }
 
     // Log after response is finished
     res.on("finish", () => {
@@ -40,8 +50,9 @@ export function createAccessLogMiddleware(logger: AccessLogger) {
         responseTime,
         ip: req.ip || "",
         userAgent: (req.headers["user-agent"] as string) || "",
-        requestBody: req.body !== undefined ? req.body : null,
-        responseBody,
+        requestBody:
+          includeBody && req.body !== undefined ? req.body : null,
+        responseBody: includeBody ? responseBody : null,
       };
 
       logger.log(entry);

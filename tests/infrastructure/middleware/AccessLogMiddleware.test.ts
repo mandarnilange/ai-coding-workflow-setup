@@ -234,6 +234,35 @@ describe("AccessLogMiddleware", () => {
     });
   });
 
+  describe("Body Logging Configuration", () => {
+    it("should omit request and response bodies when includeBody is false", () => {
+      const middleware = createAccessLogMiddleware(mockLogger, { includeBody: false });
+      mockRequest.method = "POST";
+      mockRequest.body = { secret: "value" };
+
+      middleware(mockRequest as Request, mockResponse as Response, mockNext);
+      mockResponse.json!({ ok: true });
+      triggerFinish();
+
+      const entry: AccessLogEntry = mockLogger.log.mock.calls[0][0];
+      expect(entry.requestBody).toBeNull();
+      expect(entry.responseBody).toBeNull();
+    });
+
+    it("should include bodies when includeBody is true", () => {
+      const middleware = createAccessLogMiddleware(mockLogger, { includeBody: true });
+      mockRequest.body = { hello: "world" };
+
+      middleware(mockRequest as Request, mockResponse as Response, mockNext);
+      mockResponse.send!("ok");
+      triggerFinish();
+
+      const entry: AccessLogEntry = mockLogger.log.mock.calls[0][0];
+      expect(entry.requestBody).toEqual({ hello: "world" });
+      expect(entry.responseBody).toBe("ok");
+    });
+  });
+
   describe("Path Exclusion", () => {
     it("should not log requests to /health", () => {
       const middleware = createAccessLogMiddleware(mockLogger);

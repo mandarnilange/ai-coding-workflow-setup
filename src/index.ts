@@ -34,7 +34,11 @@ if (accessLogConfig.provider === "file") {
 
 // Middleware (order matters: Access Log -> CORS -> Security Headers -> Body Parser)
 if (accessLogConfig.enabled) {
-  app.use(createAccessLogMiddleware(accessLogger));
+  app.use(
+    createAccessLogMiddleware(accessLogger, {
+      includeBody: accessLogConfig.includeBody,
+    })
+  );
 }
 app.use(createCorsMiddleware(middlewareConfig.cors));
 app.use(createSecurityHeadersMiddleware(middlewareConfig.securityHeaders));
