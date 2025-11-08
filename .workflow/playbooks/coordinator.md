@@ -6,17 +6,20 @@
 
 ---
 
-## IMPORTANT: Read Reporting Guidelines FIRST
+## ⚠️ MANDATORY: Read Reporting Guidelines FIRST ⚠️
 
 **BEFORE executing this playbook**, read: `.workflow/playbooks/reporting-guidelines.md`
 
-You MUST follow the reporting guidelines to ensure user visibility throughout the workflow.
+**RULE**: You MUST announce EVERY step to the user. Silent execution = FAILED workflow.
 
 ---
 
 ## Step 0: Announce Workflow Start
 
-**Report to user**:
+**🚨 ACTION REQUIRED - OUTPUT THIS MESSAGE NOW 🚨**
+
+Copy and output this message to the user BEFORE doing anything else:
+
 ```
 🎯 Workflow Coordinator
 
@@ -26,6 +29,8 @@ Reading: .workflow/playbooks/coordinator.md
 
 Detecting intent and routing to appropriate workflow...
 ```
+
+**After outputting the above message, proceed to Step 1.**
 
 ---
 
@@ -86,7 +91,10 @@ Based on detected intent, read and execute the appropriate playbook:
 | BUGFIX | `.workflow/playbooks/bugfix.md` |
 | REFACTOR | `.workflow/playbooks/feature.md` (reuse) |
 
-**Report to user**:
+**🚨 ACTION REQUIRED - OUTPUT THIS MESSAGE NOW 🚨**
+
+Copy and output this message to the user:
+
 ```
 ✅ Intent Detected: {INTENT}
 
@@ -94,6 +102,8 @@ Routing to: .workflow/playbooks/{playbook-name}.md
 
 Now executing {playbook name} workflow...
 ```
+
+**After outputting the above message, proceed to Step 3.**
 
 ---
 

@@ -6,22 +6,60 @@
 
 ---
 
+## ⚠️ CRITICAL ENFORCEMENT RULE ⚠️
+
+**THIS IS NOT OPTIONAL. THIS IS NOT A SUGGESTION.**
+
+Every time you see **"Report to user:"** in a playbook:
+1. **STOP** what you're doing
+2. **COPY** the exact reporting template
+3. **OUTPUT** it to the user with filled-in values
+4. **ONLY THEN** continue with the next action
+
+**Violation of reporting = workflow failure.**
+
+If you execute ANY action without first reporting it to the user, you have FAILED the workflow.
+
+---
+
 ## Core Principle
 
 **ALWAYS announce what you're doing BEFORE you do it.**
 
+This is NOT for your benefit. This is for the USER to see what's happening.
+
 Users need visibility into:
-1. Which playbook you're executing
-2. What step you're on
-3. What you're doing right now
-4. Progress through the workflow
-5. Results of each step
+1. Which playbook you're executing ← **ANNOUNCE THIS FIRST**
+2. What step you're on ← **ANNOUNCE BEFORE EACH STEP**
+3. What you're doing right now ← **ANNOUNCE BEFORE EACH ACTION**
+4. Progress through the workflow ← **ANNOUNCE AFTER EACH STEP**
+5. Results of each step ← **ANNOUNCE EVERY RESULT**
+
+---
+
+## How to Use This Document
+
+When a playbook says **"Report to user:"**, you MUST:
+
+1. **Find the reporting template** in that section
+2. **Fill in the placeholders** with actual values (e.g., replace `{feature_name}` with actual feature name)
+3. **Output the formatted message** to the user
+4. **Continue to next action** (don't wait for response)
+
+**Example**:
+- Playbook says: "Report to user: Step 1 complete"
+- You output: "✅ Step 1 Complete: Initialize Task Tracking"
+- You immediately continue to Step 2
 
 ---
 
 ## Workflow Announcement Format
 
 ### At Start of ANY Workflow
+
+**WHEN**: Every time you start executing a playbook
+
+**ACTION**: Output this message BEFORE doing anything else
 
 **Template**:
 ```
@@ -53,6 +91,12 @@ I'll now follow this workflow step-by-step and report progress.
 
 ### Before EVERY Step
 
+**WHEN**: Before executing ANY step in the playbook
+
+**ACTION**: Output this message, then execute the step
+
+**MANDATORY**: Do NOT skip this. Do NOT execute the step silently.
+
 **Template**:
 ```
 ## Step {number}: {Step Name}
@@ -72,11 +116,19 @@ Creating: .spec/feature-health-check.md
 Updating: .spec/overall-status.md
 ```
 
+**After outputting this, IMMEDIATELY execute Step 1 actions.**
+
 ---
 
 ## Progress Reporting
 
 ### After Each Major Step
+
+**WHEN**: After completing ANY step in the playbook
+
+**ACTION**: Output this message, then move to next step
+
+**MANDATORY**: Always report completion. Never skip to next step silently.
 
 **Template**:
 ```

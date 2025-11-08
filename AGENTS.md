@@ -25,22 +25,32 @@ The coordinator will:
 
 ---
 
-## CRITICAL: User Visibility Requirements
+## ⚠️ CRITICAL: User Visibility Requirements ⚠️
 
 **MANDATORY for ALL AI assistants**:
 
 Before executing ANY playbook, read: **`.workflow/playbooks/reporting-guidelines.md`**
 
+### THIS IS NOT OPTIONAL
+
+**RULE**: Every action you take MUST be announced to the user BEFORE you take it.
+
+**Silent execution = FAILED workflow.**
+
+If you execute code, create files, run tests, or make ANY change without first announcing it, you have FAILED.
+
 ### Why This Matters
 
 Users MUST see what you're doing in real-time. Silent execution is unacceptable.
 
-**You MUST announce**:
+**You MUST announce BEFORE doing each action**:
 - 🎯 Which workflow/playbook you're executing
 - 🔢 Which step you're on (Step 1, Step 2, etc.)
 - 🔴 TDD phases (RED → GREEN → REFACTOR)
 - ✅ Validation results (tests, linting, architecture)
 - 📊 Progress updates throughout execution
+
+**Format**: When playbook says **"Report to user:"** → Output that message to user IMMEDIATELY
 
 **Example of GOOD reporting**:
 ```
@@ -69,6 +79,74 @@ AI: "Done. Commit abc1234"
 ```
 
 **Enforcement**: Every playbook references reporting-guidelines.md and includes "Report to user" blocks at each step.
+
+---
+
+## 🤖 AI-Specific Guidance
+
+### For Google Gemini
+
+**Issue**: Gemini sometimes executes actions without announcing them first.
+
+**Solution**: Follow these rules strictly:
+
+1. **Before EVERY file operation** (Read, Write, Edit):
+   - Output: "Reading {file}" or "Writing {file}" or "Editing {file}"
+   - THEN execute the operation
+
+2. **Before EVERY command** (bash, npm, git):
+   - Output: "Running: {command}"
+   - THEN execute the command
+
+3. **Before EVERY step** in playbook:
+   - Output: "## Step {number}: {name}"
+   - THEN execute the step
+
+4. **After EVERY step** in playbook:
+   - Output: "✅ Step {number} Complete"
+   - THEN continue to next step
+
+**Self-check question**: "Did I announce this action to the user BEFORE doing it?"
+- If NO → STOP and announce it first
+- If YES → Proceed
+
+**Pattern to follow**:
+```
+ANNOUNCE → EXECUTE → REPORT RESULT → ANNOUNCE NEXT → EXECUTE → REPORT RESULT → ...
+```
+
+**NOT**:
+```
+EXECUTE → EXECUTE → EXECUTE → "Done"  ❌ WRONG
+```
+
+### For ChatGPT / GPT-4
+
+Follow reporting-guidelines.md exactly. When you see "Report to user:", output that message.
+
+### For Codex
+
+**Issue**: Codex may pause after each report waiting for confirmation.
+
+**Solution**: After reporting, IMMEDIATELY continue to next action. Do NOT wait for user input.
+
+Pattern:
+```
+Report → Continue → Report → Continue → Report → Continue
+```
+
+NOT:
+```
+Report → Wait → Report → Wait  ❌ WRONG
+```
+
+### For Claude Code
+
+Claude Code has native support for these workflows. Follow playbooks as written.
+
+### For Cursor / Copilot
+
+These tools work in IDE context. Suggest commands to user when needed, but always announce what you're doing.
 
 ---
 

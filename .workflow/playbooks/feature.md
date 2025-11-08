@@ -6,17 +6,20 @@
 
 ---
 
-## IMPORTANT: Read Reporting Guidelines FIRST
+## ⚠️ MANDATORY: Read Reporting Guidelines FIRST ⚠️
 
 **BEFORE executing this playbook**, read: `.workflow/playbooks/reporting-guidelines.md`
 
-You MUST announce each step and report progress to keep the user informed.
+**RULE**: You MUST announce EVERY step to the user. Silent execution = FAILED workflow.
 
 ---
 
 ## Step 0: Announce Workflow Start
 
-**Report to user**:
+**🚨 ACTION REQUIRED - OUTPUT THIS MESSAGE NOW 🚨**
+
+Copy and output this message to the user BEFORE doing anything else:
+
 ```
 🎯 Feature Workflow
 
@@ -33,6 +36,8 @@ This workflow will:
 
 Let's begin...
 ```
+
+**After outputting the above message, proceed to Prerequisites Check.**
 
 ---
 
@@ -81,7 +86,10 @@ Fill in:
 
 ### 1.4 Confirm to User
 
-**Report to user**:
+**🚨 ACTION REQUIRED - OUTPUT THIS MESSAGE NOW 🚨**
+
+Copy and output this message to the user:
+
 ```
 ✅ Step 1 Complete: Task Tracking Initialized
 
@@ -94,16 +102,23 @@ Updated:
 Next: Step 2 - Exploration & Planning
 ```
 
+**After outputting the above message, proceed to Step 2.**
+
 ---
 
 ## Step 2: Exploration & Planning
 
-**Report to user**:
+**🚨 ACTION REQUIRED - OUTPUT THIS MESSAGE NOW 🚨**
+
+Copy and output this message to the user:
+
 ```
 ## Step 2: Exploration & Planning
 
 Understanding existing codebase and planning implementation approach...
 ```
+
+**After outputting the above message, proceed with exploration activities below.**
 
 ### 2.1 Explore Existing Code (if needed)
 
