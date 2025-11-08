@@ -1,29 +1,31 @@
 # Project Overall Status
 
-**Last Updated**: 2025-11-08 12:15:00
-**Last Commit**: e6584e9 (fix: rename datetime to timestamp in /health response)
+**Last Updated**: 2025-11-08 12:45:00
+**Last Commit**: 7605b1e (fix: exclude /health endpoint from access logs)
 
 ## Summary
 - Total Features: 11
 - Completed: 10 (90.9%)
 - Chores/Refactoring: 5 (100%)
-- Bugfixes: 1 (100%)
-- In Progress: 1
+- Bugfixes: 2 (66.7%)
+- In Progress: 2
 - Blocked: 0
 
 ## Active Work
 
 ### In Progress
-1. [Feature: Add HTTP Status Code to Health Endpoint](feature-health-endpoint-status-code.md) - 0%
+1. [Fix: Exclude /health from access logs](fix-exclude-health-from-access-logs.md) - 0%
+2. [Feature: Add HTTP Status Code to Health Endpoint](feature-health-endpoint-status-code.md) - 0%
 
 ### Recently Completed (Latest)
-1. [Chore: Update Reporting Guidelines](chore-update-reporting-guidelines.md) - **100%** ✅ (Completed 2025-11-08, 2/2 tasks)
-2. [Fix: Health endpoint should return timestamp](fix-health-datetime-rename.md) - **100%** ✅ (Completed 2025-11-08, 12/12 tasks)
-3. [Feature: Rename Health Endpoint Timestamp Field](feature-health-datetime-rename.md) - **100%** ✅ (Completed 2025-11-08, 15/15 tasks)
-4. [Chore: Add Reporting Guidelines](chore-reporting-guidelines.md) - **100%** ✅ (Completed 2025-11-08, 18/18 tasks)
-5. [Feature: Health Endpoint Timestamp](feature-health-endpoint-timestamp.md) - **100%** ✅ (Completed 2025-11-08, 8/8 tasks)
-6. [Chore: Add Generic Workflow System](chore-workflow-system.md) - **100%** ✅ (Completed 2025-11-08, 18/18 tasks)
-7. [Feature: Add Server IP to Health Endpoint](feature-health-endpoint-server-ip.md) - **100%** ✅ (Completed 2025-11-08, 9/9 tasks)
+1. [Fix: Access Log Body Config](fix-access-log-body-config.md) - **100%** ✅ (Completed 2025-11-08, 13/13 tasks)
+2. [Chore: Update Reporting Guidelines](chore-update-reporting-guidelines.md) - **100%** ✅ (Completed 2025-11-08, 2/2 tasks)
+3. [Fix: Health endpoint should return timestamp](fix-health-datetime-rename.md) - **100%** ✅ (Completed 2025-11-08, 12/12 tasks)
+4. [Feature: Rename Health Endpoint Timestamp Field](feature-health-datetime-rename.md) - **100%** ✅ (Completed 2025-11-08, 15/15 tasks)
+5. [Chore: Add Reporting Guidelines](chore-reporting-guidelines.md) - **100%** ✅ (Completed 2025-11-08, 18/18 tasks)
+6. [Feature: Health Endpoint Timestamp](feature-health-endpoint-timestamp.md) - **100%** ✅ (Completed 2025-11-08, 8/8 tasks)
+7. [Chore: Add Generic Workflow System](chore-workflow-system.md) - **100%** ✅ (Completed 2025-11-08, 18/18 tasks)
+8. [Feature: Add Server IP to Health Endpoint](feature-health-endpoint-server-ip.md) - **100%** ✅ (Completed 2025-11-08, 9/9 tasks)
 
 ### Previously Completed
 1. [Refactoring: Environment Variables Configuration](refactor-environment-variables.md) - **100%** ✅ (Completed 2025-11-04, 22/22 tasks)
@@ -41,10 +43,10 @@
 
 ## Statistics
 - Lines of Code: ~3800+ (production + tests)
-- Test Coverage: **100% statements, 100% branches, 100% functions, 100% lines** (256 tests, 18 test suites)
+- Test Coverage: **100% statements, 100% branches, 100% functions, 100% lines** (259 tests, 18 test suites)
 - Workflow System: 3,147 lines (6 playbooks + reporting guidelines + 3 templates + config)
-- Open Tasks: 6
-- Completed Tasks: 257 (104 + 22 refactoring + 34 access logging + 15 test refactoring + 9 health endpoint + 18 workflow system + 8 health timestamp + 18 reporting guidelines + 15 health datetime rename + 12 bugfix + 2 chore)
+- Open Tasks: 18
+- Completed Tasks: 270 (104 + 22 refactoring + 34 access logging + 15 test refactoring + 9 health endpoint + 18 workflow system + 8 health timestamp + 18 reporting guidelines + 15 health datetime rename + 12 bugfix + 13 access log body config + 2 chore)
 - Test Suites: 18/18 passing
 - TypeScript: Strict mode, zero errors
 - Test Organization: Refactored to /tests directory (18 test files moved, 0 remaining in /src)
@@ -79,6 +81,12 @@
 - `GET /health` - Health check ✅
 
 ## Recent Activity
+- 2025-11-08 12:45:00: 🎉 **BUGFIX COMPLETED** - fix-access-log-body-config (13/13 tasks, 100%)
+- 2025-11-08 12:45:00: ✅ Access log middleware now respects ACCESS_LOG_INCLUDE_BODY for request/response bodies
+- 2025-11-08 12:30:00: 🚀 **BUGFIX STARTED** - fix-access-log-body-config (13 tasks, 0% complete)
+- 2025-11-08 12:30:00: ✅ Created .spec/fix-access-log-body-config.md to track work on access log body configurability
+- 2025-11-08 12:20:00: 🚀 **BUGFIX STARTED** - fix-exclude-health-from-access-logs (12 tasks, 0% complete)
+- 2025-11-08 12:20:00: ✅ Created .spec/fix-exclude-health-from-access-logs.md to track bugfix work
 - 2025-11-08 12:15:00: 🎉 **CHORE COMPLETED** - chore-update-reporting-guidelines (2/2 tasks, 100%)
 - 2025-11-08 12:15:00: ✅ Added 'Sub-Step Reporting' section to reporting guidelines for more verbose reporting.
 - 2025-11-08 12:10:00: 🎉 **BUGFIX COMPLETED** - fix-health-datetime-rename (12/12 tasks, 100%)
@@ -148,49 +156,3 @@
 - 2025-11-04 13:30:00: ✅ GET /api/users/:id endpoint added with full test coverage
 - 2025-11-04 12:08:30: 🎉 **FEATURE COMPLETED** - feature-rest-api-crud-operations (Commit: 68578b9)
 - 2025-11-04 09:30:08: 🎉 **FEATURE COMPLETED** - feature-rest-api-clean-architecture (Commit: 2a22d8b)
-
-## Git History
-- **cbe87c3** (2025-11-05 18:45:00): refactor: move test files to dedicated tests directory
-  - 18 files moved: /src → /tests with mirrored directory structure
-  - Updated import paths in all test files (../../src/ pattern)
-  - jest.config.js updated (roots: ['<rootDir>/tests'])
-  - All 254 tests passing, 100% coverage maintained
-  - Zero architecture violations
-
-- **cdc0f8d** (2025-11-04 14:15:00): feat: add CORS and security headers middleware
-  - 7 files changed, 420 insertions
-  - Created CorsMiddleware, SecurityHeadersMiddleware, MiddlewareConfig
-  - Added 60 unit tests + 15 E2E tests
-  - 169 tests (100% statements, 100% branches, 100% functions, 100% lines)
-  - Clean architecture validated, zero violations
-  - All 20 tasks completed
-
-- **d5c9b14** (2025-11-04 12:32:36): test: add comprehensive E2E tests for REST API endpoints
-  - 3 files changed, 643 insertions, 7 deletions
-  - Added 21 E2E tests with supertest for complete API validation
-  - Created src/e2e/api.e2e.test.ts (484 lines)
-  - Coverage: GET, POST, PUT, DELETE operations + health check + integration workflows
-  - 94 tests (100% statements, 100% branches, 100% functions, 100% lines)
-  - Clean architecture validated, zero violations
-  - All 18 tasks completed
-
-- **d1a28fb** (2025-11-04 13:30:00): feat: add GET /api/users/:id endpoint
-  - 10 files changed, 278 insertions
-  - Added GetUserById use case with TDD approach
-  - Extended UserController with getById method
-  - Added GET /users/:id route
-  - 73 tests (97.82% statements, 100% lines), clean architecture validated
-  - All 11 tasks completed
-
-- **68578b9** (2025-11-04 12:08:30): feat: implement CRUD operations for REST API
-  - 19 files changed, 1413 insertions, 17 deletions
-  - Complete CRUD: CreateUser, UpdateUser, DeleteUser use cases
-  - Enhanced repository with create, update, delete methods
-  - 64 tests (97.54% statements, 100% lines), clean architecture validated
-  - All 31 tasks completed
-
-- **2a22d8b** (2025-11-04 09:30:08): feat: implement REST API with Clean Architecture
-  - 21 files changed, 6220 insertions
-  - Complete implementation: Domain, Application, Infrastructure, Presentation layers
-  - 28 tests (100% coverage), clean architecture validated
-  - All 23 tasks completed

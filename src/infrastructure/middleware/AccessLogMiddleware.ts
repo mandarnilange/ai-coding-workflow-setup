@@ -27,6 +27,9 @@ export function createAccessLogMiddleware(logger: AccessLogger) {
 
     // Log after response is finished
     res.on("finish", () => {
+      if (req.url === "/health") {
+        return;
+      }
       const responseTime = Date.now() - startTime;
 
       const entry: AccessLogEntry = {

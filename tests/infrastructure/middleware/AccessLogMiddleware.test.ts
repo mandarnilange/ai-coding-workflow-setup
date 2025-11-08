@@ -233,4 +233,16 @@ describe("AccessLogMiddleware", () => {
       expect(entry.responseBody).toEqual({ success: true, id: "123" });
     });
   });
+
+  describe("Path Exclusion", () => {
+    it("should not log requests to /health", () => {
+      const middleware = createAccessLogMiddleware(mockLogger);
+      mockRequest.url = "/health";
+
+      middleware(mockRequest as Request, mockResponse as Response, mockNext);
+      triggerFinish();
+
+      expect(mockLogger.log).not.toHaveBeenCalled();
+    });
+  });
 });
