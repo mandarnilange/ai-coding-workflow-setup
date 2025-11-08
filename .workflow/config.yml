@@ -1,0 +1,86 @@
+# Project Configuration
+project:
+  name: "REST API Clean Architecture"
+  language: typescript
+  framework: express
+  test_framework: jest
+
+# Quality Standards
+quality:
+  test_coverage_required: 100
+  architecture_style: clean
+  tdd_required: true
+
+# Commands
+commands:
+  test: "npm test"
+  test_coverage: "npm run test:coverage"
+  lint: "npm run lint"
+  build: "npm run build"
+
+# Validation Requirements
+validation:
+  pre_commit:
+    - test_suite_passing
+    - coverage_at_100_percent
+    - architecture_compliant
+    - linting_passing
+    - spec_files_updated
+
+# .spec/ File Settings
+spec:
+  directory: ".spec"
+  overall_status_file: "overall-status.md"
+  feature_prefix: "feature-"
+  bugfix_prefix: "fix-"
+  refactor_prefix: "refactor-"
+
+# Architecture Layers (Clean Architecture)
+architecture:
+  layers:
+    - domain       # Entities, repository interfaces (no dependencies)
+    - application  # Use cases (depends on domain only)
+    - infrastructure  # Implementations (depends on application + domain)
+    - presentation    # Controllers, routes (depends on application + domain)
+    - di             # Dependency injection (wires everything together)
+
+  dependency_rules:
+    domain: []
+    application: ["domain"]
+    infrastructure: ["application", "domain"]
+    presentation: ["application", "domain"]
+    di: ["domain", "application", "infrastructure", "presentation"]
+
+# Git Commit Configuration
+git:
+  commit_types:
+    - feat      # New feature
+    - fix       # Bug fix
+    - refactor  # Code refactoring
+    - test      # Adding/updating tests
+    - docs      # Documentation changes
+    - chore     # Maintenance tasks
+
+  commit_message_format: "<type>: <subject>"
+  subject_max_length: 50
+  subject_case: lowercase
+  subject_mood: imperative
+
+# Test Configuration
+test:
+  file_pattern: "**/*.test.ts"
+  location: "tests/"
+  structure: "AAA"  # Arrange-Act-Assert
+  naming: "should [behavior] when [condition]"
+
+# Code Quality
+code_quality:
+  strict_mode: true
+  no_any_types: true
+  explicit_return_types: true
+  naming_conventions:
+    classes: PascalCase
+    files: PascalCase
+    interfaces: PascalCase
+    variables: camelCase
+    constants: UPPER_SNAKE_CASE
